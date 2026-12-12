@@ -151,6 +151,17 @@ internal static class GridUiTests
         untimed = new ReportEditViewModel(new ReportItem(), new AuthSession());
         if (timed.UpdateTimeText != "08/12/2026 16:52:07" || !timed.HasUpdateTime || untimed.HasUpdateTime)
             throw new InvalidOperationException("Editor banner must show the report update time when known");
+        // Thông báo giao việc của báo cáo tổng hợp (tên không có chữ "tổng hợp") không được tính vào Nhập liệu.
+        var admin = new AuthSession { Username = "hatinh.adm1", OrgType = "7", CookieString = "synthetic", Uuid = "synthetic" };
+        var assigned = new NotificationItem { ActionName = "Giao báo cáo", ObjName = "Chỉ tiêu phát triển KTXH", InputGrantId = "555" };
+        if (assigned.GetTargetCategoryIndex(admin) != 0) throw new InvalidOperationException("Without a hint the assignment defaults to input");
+        assigned.CategoryHint = 4;
+        if (assigned.GetTargetCategoryIndex(admin) != 4 || assigned.ReportMatchKey() != "G555")
+            throw new InvalidOperationException("A notification for a report known as aggregate must count under Tổng hợp, not Nhập liệu");
+        var inputList = new List<ReportItem> { new() { InputGrantId = "1", ObjId = "10", TimeId = "100" }, new() { InputGrantId = "2", ObjId = "20", TimeId = "200" }, new() { InputGrantId = "3", ObjId = "30", TimeId = "300" } };
+        var kept = ReportCatalogService.ExcludeAggregate(inputList, new[] { new ReportItem { InputGrantId = "1", ObjId = "10", TimeId = "100" }, new ReportItem { InputGrantId = "9", ObjId = "30", TimeId = "300" } });
+        if (kept.Count != 1 || kept[0].InputGrantId != "2" || kept[0].Stt != 1)
+            throw new InvalidOperationException("Aggregate reports must not stay in the input list");
         Console.WriteLine("PASS: Role header, statistics view switching and first-level unit filter");
     }
 

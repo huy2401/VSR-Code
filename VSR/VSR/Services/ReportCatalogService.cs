@@ -29,7 +29,7 @@ public sealed class ReportCatalogService
         {
             return tabIndex switch
             {
-                0 => session.IsInputTabAllowed ? await FetchInputReportsAsync(session, cancellationToken) : (new List<ReportItem>(), string.Empty),
+                0 => session.IsInputTabAllowed ? await FetchInputWithoutAggregateAsync(session, cancellationToken) : (new List<ReportItem>(), string.Empty),
                 1 => session.IsSubmitTabAllowed ? await FetchSubmitReportsAsync(session, cancellationToken) : (new List<ReportItem>(), string.Empty),
                 2 => session.IsTrackingTabAllowed ? await FetchTrackingReportsAsync(session, cancellationToken) : (new List<ReportItem>(), string.Empty),
                 5 => session.IsTrackingTabAllowed ? session.Role == UserRole.Admin
@@ -48,6 +48,31 @@ public sealed class ReportCatalogService
         {
             return (new List<ReportItem>(), IocResponse.FormatExceptionError(ex, "Lỗi tải dữ liệu mục"));
         }
+    }
+
+    /// <summary>
+    /// Báo cáo tổng hợp cũng có thể nằm trong FNC002_S107_1: khi tài khoản có mục Tổng hợp thì bỏ chúng khỏi Nhập liệu
+    /// (cùng mã phân bổ, hoặc cùng biểu mẫu và kỳ với một báo cáo trong danh sách tổng hợp FNC002_S08).
+    /// </summary>
+    private async Task<(List<ReportItem> Reports, string ErrorMessage)> FetchInputWithoutAggregateAsync(AuthSession session, CancellationToken cancellationToken)
+    {
+        var inputTask = FetchInputReportsAsync(session, cancellationToken);
+        if (!session.IsAggregateTabAllowed) return await inputTask;
+        var aggregateTask = FetchAggregateReportsAsync(session, cancellationToken);
+        var input = await inputTask;
+        var aggregate = await aggregateTask;
+        if (!string.IsNullOrEmpty(aggregate.ErrorMessage) || aggregate.Reports.Count == 0) return input;
+        return (ExcludeAggregate(input.Reports, aggregate.Reports), input.ErrorMessage);
+    }
+
+    internal static List<ReportItem> ExcludeAggregate(List<ReportItem> input, IReadOnlyCollection<ReportItem> aggregate)
+    {
+        var grants = aggregate.Where(r => !string.IsNullOrWhiteSpace(r.InputGrantId)).Select(r => r.InputGrantId).ToHashSet(StringComparer.Ordinal);
+        var periods = aggregate.Where(r => !string.IsNullOrWhiteSpace(r.ObjId) && !string.IsNullOrWhiteSpace(r.TimeId))
+            .Select(r => r.ObjId + "|" + r.TimeId).ToHashSet(StringComparer.Ordinal);
+        var kept = input.Where(r => !(grants.Contains(r.InputGrantId) || periods.Contains(r.ObjId + "|" + r.TimeId))).ToList();
+        for (var i = 0; i < kept.Count; i++) kept[i].Stt = i + 1;
+        return kept;
     }
 
     /// <summary>

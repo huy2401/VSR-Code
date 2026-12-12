@@ -136,6 +136,7 @@ public class MainViewModel : ViewModelBase
                 _expiredCountRequestCts?.Cancel();
                 if (previousSession != null) IocHttp.CloseSession(previousSession);
                 _expiredCountLoad = Task.CompletedTask;
+                _knownReportCategories.Clear();
                 _loadedReportTab = -1;
                 SetReportLoadError(string.Empty);
                 IsLoadingReports = false;
@@ -1193,6 +1194,7 @@ public class MainViewModel : ViewModelBase
 
     public void ApplyFilter()
     {
+        LearnNotificationCategories();
         var filter = new ReportListFilter(SelectedNavIndex, SelectedReportFilter, SelectedOrgFilter,
             SelectedPeriodFilter, SelectedStatusFilter, SearchKeyword);
         var result = ReportListBuilder.Build(_allReports, filter, NotificationCenter.UnreadNotifications, Session,
@@ -1200,6 +1202,23 @@ public class MainViewModel : ViewModelBase
         _lastFilteredActualReportsCount = result.ActualCount;
         ReportList.ReplaceRows(result.Rows);
         NotifyCountersChanged();
+    }
+
+    // Báo cáo đã biết thuộc Nhập liệu (0) hay Tổng hợp (4), học từ các danh sách đã tải: thông báo giao việc không nói rõ loại.
+    private readonly Dictionary<string, int> _knownReportCategories = new(StringComparer.Ordinal);
+
+    private void LearnNotificationCategories()
+    {
+        foreach (var report in _allReports)
+        {
+            var category = report.Category switch { ReportCategoryType.Input => 0, ReportCategoryType.Aggregate => 4, _ => -1 };
+            if (category < 0) continue;
+            if (!string.IsNullOrWhiteSpace(report.InputGrantId)) _knownReportCategories["G" + report.InputGrantId.Trim()] = category;
+            else if (!string.IsNullOrWhiteSpace(report.ObjId)) _knownReportCategories["O" + report.ObjId.Trim()] = category;
+        }
+        if (_knownReportCategories.Count == 0) return;
+        foreach (var n in NotificationCenter.UnreadNotifications)
+            n.CategoryHint = _knownReportCategories.TryGetValue(n.ReportMatchKey(), out var c) ? c : null;
     }
 
     public void NotifyCountersChanged()

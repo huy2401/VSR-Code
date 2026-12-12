@@ -396,8 +396,22 @@ public class NotificationItem
         return 2; // Mặc định chuyển về Mục 3: Trạng thái báo cáo đã gửi
     }
 
+    /// <summary>Mục (0 = Nhập liệu, 4 = Tổng hợp) rút ra từ danh sách báo cáo đã tải; ưu tiên hơn đoán theo tên/loại.</summary>
+    [JsonIgnore]
+    public int? CategoryHint { get; set; }
+
+    /// <summary>Khóa nhận diện báo cáo của thông báo để đối chiếu với danh sách báo cáo đã tải.</summary>
+    public string ReportMatchKey()
+    {
+        var grant = InputGrantId?.ToString()?.Trim();
+        if (!string.IsNullOrEmpty(grant)) return "G" + grant;
+        var obj = ObjId?.ToString()?.Trim();
+        return string.IsNullOrEmpty(obj) ? "" : "O" + obj;
+    }
+
     private int ResolveInputOrAggregateCategory(AuthSession? session)
     {
+        if (CategoryHint is 0 or 4) return CategoryHint.Value;
         if (session != null)
         {
             if (session.Role == UserRole.Aggregate && !session.IsInputTabAllowed)
