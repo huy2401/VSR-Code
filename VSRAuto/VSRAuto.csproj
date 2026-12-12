@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Tests/**" />
+    <None Remove="Tests/**" />
+    <AvaloniaResource Include="Assets\**" />
+    <PackageReference Include="Avalonia" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.0" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="TextCopy" Version="6.2.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\VSR\VSR\Models\**\*.cs" Link="VSR\Models\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\VSR\VSR\Helpers\**\*.cs" Link="VSR\Helpers\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\VSR\VSR\Services\**\*.cs" Exclude="..\VSR\VSR\Services\UpdateService.cs;..\VSR\VSR\Services\VersionIntroductionService.cs" Link="VSR\Services\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\VSR\VSR\ViewModels\ViewModelBase.cs" Link="VSR\ViewModels\ViewModelBase.cs" Condition="Exists('..\VSR\VSR\ViewModels\ViewModelBase.cs')" />
+    <None Include="..\VSR\VSR\ioc_fields_config.json" Link="ioc_fields_config.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\VSR\VSR\Account.json" Link="Account.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+

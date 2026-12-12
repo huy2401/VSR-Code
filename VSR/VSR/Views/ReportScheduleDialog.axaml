@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VSR.Views.ReportScheduleDialog" Title="Điều chỉnh thời gian báo cáo"
+        Icon="/Assets/app.ico" Width="640" Height="540" MinWidth="540" MinHeight="470"
+        WindowStartupLocation="CenterOwner" CanResize="True" Background="#F8FAFC">
+    <Window.Styles>
+        <Style Selector="Button"><Setter Property="MinHeight" Value="38"/><Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="16 8"/></Style>
+        <Style Selector="Button.primary"><Setter Property="Background" Value="#2563EB"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20" RowSpacing="14">
+        <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="14">
+            <StackPanel Spacing="5">
+                <TextBlock Name="TxtTitle" Text="GIA HẠN BÁO CÁO" FontWeight="Bold" FontSize="17" Foreground="#1E3A8A"/>
+                <TextBlock Text="Điều chỉnh thời gian mở và kết thúc nhận báo cáo." Foreground="#475569" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="16">
+            <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                <TextBlock Name="TxtCount" FontWeight="SemiBold" Foreground="#334155"/>
+                <ScrollViewer Grid.Row="1" MaxHeight="110"><TextBlock Name="TxtReports" TextWrapping="Wrap" FontSize="12" Foreground="#64748B"/></ScrollViewer>
+                <TextBlock Grid.Row="2" Text="Thời gian mở báo cáo" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="3" Name="TxtOpenAt" PlaceholderText="dd/MM/yyyy HH:mm:ss"/>
+                <TextBlock Grid.Row="4" Text="Thời gian kết thúc báo cáo" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="5" Name="TxtCloseAt" PlaceholderText="dd/MM/yyyy HH:mm:ss"/>
+                <StackPanel Grid.Row="6" Spacing="6">
+                    <TextBlock Text="Nhập ngày/giờ theo dạng 06/10/2026 23:59:59. Thời gian mới áp dụng cho các báo cáo đã chọn." FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                    <TextBlock Name="TxtError" Foreground="#DC2626" TextWrapping="Wrap" IsVisible="False"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Hủy" Click="OnCancelClick"/>
+            <Button Name="BtnApplySchedule" Classes="primary" Content="Lưu điều chỉnh" Click="OnConfirmClick"/>
+        </StackPanel>
+    </Grid>
+</Window>

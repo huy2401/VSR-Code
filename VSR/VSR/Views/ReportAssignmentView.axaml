@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:VSR.Views"
+             xmlns:vm="using:VSR.ViewModels"
+             x:Class="VSR.Views.ReportAssignmentView"
+             Background="#F8FAFC">
+    <UserControl.Styles>
+        <Style Selector="TabItem"><Setter Property="FontSize" Value="14"/><Setter Property="MinHeight" Value="36"/><Setter Property="Padding" Value="14 4"/></Style>
+        <Style Selector="Button.primary"><Setter Property="Background" Value="#2563EB"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+        <Style Selector="Button.danger"><Setter Property="Background" Value="#DC2626"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    </UserControl.Styles>
+    <Grid RowDefinitions="Auto,*">
+        <!-- Cùng kiểu thanh tiêu đề với các tab báo cáo -->
+        <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0 0 0 1" Padding="16 12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="Giao báo cáo" FontSize="16" FontWeight="Bold" Foreground="#1E293B"/>
+                    <TextBlock Name="TxtSubtitle" FontSize="11" Foreground="#64748B"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Name="HeaderActions" x:DataType="vm:ReportAssignmentViewModel" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button Content="⛔ Dừng" Click="OnCancelClick" IsVisible="{Binding IsBusy, FallbackValue=False}" CornerRadius="6"/>
+                    <Button Name="BtnRun" Content="{Binding RunButtonText}" Click="OnRunClick" IsEnabled="{Binding IsIdle}"
+                            Classes.primary="{Binding IsAssign}" Classes.danger="{Binding IsRevoke}" MinWidth="160" MinHeight="36"
+                            CornerRadius="6" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <TabControl Grid.Row="1" Name="Tabs" SelectionChanged="OnTabChanged" Padding="0" Margin="8 4 8 0">
+            <TabItem Header="📤 Giao báo cáo hàng loạt">
+                <views:ReportAssignmentPanel Name="AssignPanel"/>
+            </TabItem>
+            <TabItem Header="🗑 Thu hồi báo cáo hàng loạt">
+                <views:ReportAssignmentPanel Name="RevokePanel"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

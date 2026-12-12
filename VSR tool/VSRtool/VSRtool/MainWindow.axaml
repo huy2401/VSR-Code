@@ -1,0 +1,1684 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:VSRtool.ViewModels"
+        xmlns:models="using:VSRtool.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="820"
+        x:Class="VSRtool.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="VSR Tool • Hệ Thống Tự Động Hóa &amp; Quản Trị Báo Cáo IOC Hà Tĩnh"
+        Width="1250" Height="840"
+        MinWidth="950" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+
+    <Window.Styles>
+        <!-- Card Style -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BoxShadow" Value="0 4 16 0 #0F000000"/>
+        </Style>
+
+        <!-- Primary Button -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#1E40AF"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="16 10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover">
+            <Setter Property="Background" Value="#1D4ED8"/>
+        </Style>
+
+        <!-- Secondary Button -->
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="#F1F5F9"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12 8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.secondary:pointerover">
+            <Setter Property="Background" Value="#E2E8F0"/>
+        </Style>
+
+        <!-- Danger Button -->
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="#DC2626"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="14 10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.danger:pointerover">
+            <Setter Property="Background" Value="#B91C1C"/>
+        </Style>
+
+        <!-- Tab Item Custom Style -->
+        <Style Selector="TabItem">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Padding" Value="18 10"/>
+            <Setter Property="Margin" Value="0 0 6 0"/>
+            <Setter Property="CornerRadius" Value="8 8 0 0"/>
+        </Style>
+        <Style Selector="TabItem:selected">
+            <Setter Property="Foreground" Value="#1E40AF"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- Explicit Form Controls for Crisp White Look -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10 8"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10 8"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="ComboBox /template/ Popup#PART_Popup">
+            <Setter Property="Placement" Value="AnchorAndGravity"/>
+            <Setter Property="PlacementAnchor" Value="BottomLeft"/>
+            <Setter Property="PlacementGravity" Value="BottomRight"/>
+        </Style>
+        <Style Selector="ComboBoxItem">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="10 6"/>
+        </Style>
+
+        <Style Selector="NumericUpDown">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="DatePicker">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    
+        <!-- Fix console log hover turning white in Fluent Theme -->
+        <Style Selector="TextBox.console-log">
+            <Setter Property="Background" Value="#0A0E17"/>
+            <Setter Property="Foreground" Value="#38EF7D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#1E293B"/>
+            <Setter Property="CaretBrush" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="TextBox.console-log:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#0A0E17"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+        </Style>
+        <Style Selector="TextBox.console-log:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#0A0E17"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+        </Style>
+        <Style Selector="TextBox.console-log:focus">
+            <Setter Property="Foreground" Value="#38EF7D"/>
+        </Style>
+        <Style Selector="TextBox.console-log:pointerover">
+            <Setter Property="Foreground" Value="#38EF7D"/>
+        </Style>
+</Window.Styles>
+
+    <Grid>
+        <!-- ============================================================ -->
+        <!-- 1. MÀN HÌNH ĐĂNG NHẬP (Hiển thị khi IsLoggedIn == false)     -->
+        <!-- ============================================================ -->
+        <Grid IsVisible="{Binding !IsLoggedIn}" Background="#F1F5F9">
+            <Border Classes="card" Width="480" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="36">
+                <StackPanel Spacing="16">
+                    <!-- Header -->
+                    <StackPanel Spacing="6" HorizontalAlignment="Center">
+                        <TextBlock Text="🏛️ HỆ THỐNG IOC HÀ TĨNH" FontSize="22" FontWeight="Bold" Foreground="#1E3A8A" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Công cụ tự động hóa Giao Báo Cáo • Thu Hồi • Xóa Danh Mục" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Separator Height="1" Background="#E2E8F0" Margin="0 4"/>
+
+                    <!-- Username -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Tên đăng nhập (Admin / Tổng hợp):" FontSize="13" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                        <TextBox Text="{Binding LoginVM.Username, Mode=TwoWay}" 
+                                 PlaceholderText="Nhập tên đăng nhập..."
+                                 IsEnabled="{Binding !LoginVM.IsLoading}"/>
+                    </StackPanel>
+
+                    <!-- Password -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Mật khẩu:" FontSize="13" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                        <TextBox Text="{Binding LoginVM.Password, Mode=TwoWay}" 
+                                 PasswordChar="●" 
+                                 PlaceholderText="Nhập mật khẩu..."
+                                 IsEnabled="{Binding !LoginVM.IsLoading}"/>
+                    </StackPanel>
+
+                    <!-- Checkboxes -->
+                    <StackPanel Orientation="Horizontal" Spacing="24" Margin="0 4">
+                        <CheckBox Content="Ghi nhớ tài khoản" 
+                                  IsChecked="{Binding LoginVM.RememberMe, Mode=TwoWay}"
+                                  IsEnabled="{Binding !LoginVM.IsLoading}"/>
+                        <CheckBox Content="Tự động đăng nhập" 
+                                  IsChecked="{Binding LoginVM.AutoLogin, Mode=TwoWay}"
+                                  IsEnabled="{Binding !LoginVM.IsLoading}"/>
+                    </StackPanel>
+
+                    <!-- Status / Error Message -->
+                    <Border IsVisible="{Binding LoginVM.StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" 
+                            Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1"
+                            CornerRadius="6" Padding="10 8">
+                        <TextBlock Text="{Binding LoginVM.StatusMessage}" 
+                                   Foreground="#DC2626"
+                                   FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Login Button -->
+                    <Button Classes="primary" HorizontalAlignment="Stretch" 
+                            Click="OnLoginButtonClick"
+                            IsEnabled="{Binding !LoginVM.IsLoading}">
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                            <TextBlock Text="⚡" IsVisible="{Binding !LoginVM.IsLoading}"/>
+                            <TextBlock Text="Đăng Nhập Hệ Thống" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ============================================================ -->
+        <!-- 2. MÀN HÌNH CHÍNH (Hiển thị khi IsLoggedIn == true)          -->
+        <!-- ============================================================ -->
+        <Grid IsVisible="{Binding IsLoggedIn}" RowDefinitions="Auto,*,Auto">
+
+            <!-- Top App Bar -->
+            <Border Grid.Row="0" Background="#1E3A8A" Padding="16 12">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <!-- App Title -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock Text="⚙️" FontSize="22" VerticalAlignment="Center"/>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="VSR TOOL • HỆ THỐNG QUẢN TRỊ IOC HÀ TĨNH" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                            <TextBlock Text="Hợp nhất Giao báo cáo • Thu hồi báo cáo • Xóa danh mục chỉ tiêu" FontSize="11" Foreground="#93C5FD"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- User Information -->
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                            <TextBlock Text="👤" Foreground="#60A5FA"/>
+                            <TextBlock Text="{Binding UserDisplayInfo}" FontWeight="SemiBold" Foreground="#FFFFFF" FontSize="13"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding SessionDetails}" FontSize="10" Foreground="#BFDBFE" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Actions: Reload & Logout -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button Classes="secondary" Click="OnReloadClick" 
+                                IsEnabled="{Binding !IsReloading}"
+                                ToolTip.Tip="Gọi API và tải lại toàn bộ biểu mẫu, đơn vị và cấu hình">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="🔄"/>
+                                <TextBlock Text="Tải lại (Reload)"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="secondary" Click="OnLogoutClick" ToolTip.Tip="Đăng xuất khỏi phiên làm việc">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="🚪"/>
+                                <TextBlock Text="Đăng xuất"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content Area: Tab Control -->
+            <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}" Margin="12 8 12 4">
+                
+                <!-- ============================================================ -->
+                <!-- TAB 1: GIAO BÁO CÁO HÀNG LOẠT                               -->
+                <!-- ============================================================ -->
+                <TabItem Header="📤 Giao Báo Cáo Hàng Loạt" DataContext="{Binding AssignVM}">
+                    <Grid ColumnDefinitions="480,*" Margin="8">
+                        
+                        <!-- Left Panel: Form Parameters (Clean Left-Aligned Layout) -->
+                        <Border Grid.Column="0" Classes="card" Padding="18" Margin="0 0 8 0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="📋 THAM SỐ GIAO BÁO CÁO" FontSize="14" FontWeight="Bold" Foreground="#1E3A8A" HorizontalAlignment="Left"/>
+                                    <Separator Height="1" Background="#E2E8F0" Margin="0 0 0 4"/>
+
+                                    <!-- Category -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Nhóm báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" IsEnabled="{Binding !IsRunning}"/>
+                                    </StackPanel>
+
+                                    <!-- Report -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Biểu mẫu báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding FilteredReports}" SelectedItem="{Binding SelectedReport, Mode=TwoWay}" IsEnabled="{Binding !IsRunning}"/>
+                                    </StackPanel>
+
+                                    <!-- Assign Org -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Đơn vị giao:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding AssignOrganizations}" SelectedItem="{Binding SelectedAssignOrg, Mode=TwoWay}" IsEnabled="{Binding !IsRunning}"/>
+                                    </StackPanel>
+
+                                    <!-- Period Type -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Kiểu kỳ báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding PeriodTypes}" SelectedItem="{Binding SelectedPeriodType, Mode=TwoWay}"/>
+                                    </StackPanel>
+
+                                    <!-- Dynamic Range Panels based on SelectedPeriodType -->
+                                    <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0 4">
+                                        <StackPanel Spacing="8">
+                                            <!-- Daily -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo ngày'}" Spacing="6">
+                                                <TextBlock Text="Chọn khoảng ngày:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <StackPanel Spacing="6">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Từ ngày:" FontSize="11" Foreground="#64748B"/>
+                                                        <DatePicker SelectedDate="{Binding DateFrom, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                    </StackPanel>
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Đến ngày:" FontSize="11" Foreground="#64748B"/>
+                                                        <DatePicker SelectedDate="{Binding DateTo, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Weekly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo tuần'}" Spacing="6">
+                                                <TextBlock Text="Chọn khoảng tuần:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding WeekYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                        <TextBlock Text="Từ tuần:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding WeekFrom, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến tuần:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding WeekTo, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Monthly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo tháng'}" Spacing="6">
+                                                <TextBlock Text="Chọn khoảng tháng:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding MonthYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                        <TextBlock Text="Từ tháng:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding MonthFrom, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến tháng:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding MonthTo, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Quarterly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo quý'}" Spacing="6">
+                                                <TextBlock Text="Chọn khoảng quý:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding QuarterYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                        <TextBlock Text="Từ quý:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding QuarterFrom, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến quý:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding QuarterTo, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- 6-Month -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo 6 tháng'}" Spacing="6">
+                                                <TextBlock Text="Chọn kỳ 6 tháng:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding HalfYearYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Kỳ:" FontSize="11" Foreground="#64748B"/>
+                                                        <ComboBox ItemsSource="{Binding HalfYearOptions}" SelectedItem="{Binding SelectedHalfYearOption, Mode=TwoWay}"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Yearly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo năm'}" Spacing="6">
+                                                <TextBlock Text="Chọn khoảng năm:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Từ năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding YearFrom, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding YearTo, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Open/Close time -->
+                                    <Grid ColumnDefinitions="*,*">
+                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                            <TextBlock Text="Thời gian mở:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                            <TextBox Text="{Binding OpenTime, Mode=TwoWay}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                            <TextBlock Text="Thời gian đóng:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                            <TextBox Text="{Binding CloseTime, Mode=TwoWay}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Assignment options -->
+                                    <StackPanel Spacing="8">
+                                        <!-- Tùy chọn nâng cao & Thông báo (Xuống hàng riêng) -->
+                                        <Grid ColumnDefinitions="*,*">
+                                            <CheckBox Grid.Column="0" Content="Tự động giao kỳ sau" IsChecked="{Binding IsAuto, Mode=TwoWay}" Margin="0 0 4 0"/>
+                                            <CheckBox Grid.Column="1" Content="Bật thông báo (SMS/Email)" IsChecked="{Binding IsSendNotification, Mode=TwoWay}" Margin="4 0 0 0" ToolTip.Tip="Gửi thông báo đến tài khoản, SMS hoặc Email của đơn vị nhận (IS_SEND=1)"/>
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <!-- Action Buttons -->
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0 6 0 0">
+                                        <Button Classes="primary" HorizontalAlignment="Stretch" Width="320"
+                                                Click="OnStartAssignClick" IsEnabled="{Binding CanStartAssign}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                <TextBlock Text="🚀"/>
+                                                <TextBlock Text="Bắt đầu giao báo cáo hàng loạt" FontWeight="Bold"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Classes="danger" Click="OnCancelAssignClick" IsVisible="{Binding IsRunning}">
+                                            <TextBlock Text="Dừng"/>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Right Panel: Recipient Organizations & Real-time Log -->
+                        <Grid Grid.Column="1" RowDefinitions="300,*" Margin="8 0 0 0">
+                            <!-- Recipient Orgs Box -->
+                            <Border Grid.Row="0" Classes="card" Padding="14" Margin="0 0 0 8">
+                                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0 0 0 8">
+                                        <TextBlock Grid.Column="0" Text="🏢 ĐƠN VỊ NHẬN BÁO CÁO" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnSelectAllAssignOrgsClick" Margin="0 0 6 0" IsEnabled="{Binding !IsRunning}">
+                                            <TextBlock Text="Chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="2" Classes="secondary" Click="OnDeselectAllAssignOrgsClick" IsEnabled="{Binding !IsRunning}">
+                                            <TextBlock Text="Bỏ chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <TextBlock Grid.Row="1" Text="{Binding RecipientStatusText}" TextWrapping="Wrap"
+                                               FontSize="12" Foreground="#64748B" Margin="0 0 0 8"/>
+                                    <!-- Filter / Search TextBox -->
+                                    <TextBox Grid.Row="2" Text="{Binding OrgSearchText, Mode=TwoWay}"
+                                             PlaceholderText="🔍 Tìm kiếm nhanh đơn vị (nhập tên hoặc mã)..." 
+                                             Margin="0 0 0 8" FontSize="12"/>
+                                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding Organizations}" IsEnabled="{Binding !IsRunning}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="models:OrgItem">
+                                                    <Grid ColumnDefinitions="*,Auto" Margin="0 3">
+                                                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding DisplayText}" FontSize="12" TextWrapping="Wrap"/>
+                                                        </CheckBox>
+                                                        <ComboBox Grid.Column="1" ItemsSource="{Binding AssignmentReportTypes}"
+                                                                  SelectedItem="{Binding AssignmentReportType, Mode=TwoWay}"
+                                                                  IsVisible="{Binding IsSelected}" Width="185" Margin="12 0 0 0"
+                                                                  VerticalAlignment="Center" ToolTip.Tip="Kiểu báo cáo của đơn vị nhận"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+
+                            <!-- Real-time Execution Log -->
+                            <Border Grid.Row="1" Classes="card" Padding="14">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="📝 NHẬT KÝ HOẠT ĐỘNG" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnClearAssignLogClick">
+                                            <TextBlock Text="Xóa log" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <TextBox Grid.Row="1" Text="{Binding LogText}" IsReadOnly="True" 
+                                             FontFamily="Consolas" FontSize="11" 
+                                             TextWrapping="Wrap" AcceptsReturn="True" 
+                                             Background="#F8FAFC" BorderBrush="#E2E8F0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ============================================================ -->
+                <!-- TAB 2: THU HỒI / XÓA BÁO CÁO ĐÃ GIAO                         -->
+                <!-- ============================================================ -->
+                <TabItem Header="📥 Thu Hồi / Xóa Báo Cáo" DataContext="{Binding RevokeVM}">
+                    <Grid ColumnDefinitions="480,*" Margin="8">
+                        
+                        <!-- Left Panel: Revoke Parameters (Clean Left-Aligned Layout) -->
+                        <Border Grid.Column="0" Classes="card" Padding="18" Margin="0 0 8 0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="🗑️ THAM SỐ THU HỒI BÁO CÁO" FontSize="14" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Left"/>
+                                    <Separator Height="1" Background="#E2E8F0" Margin="0 0 0 4"/>
+
+                                    <!-- Category -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Nhóm báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" IsEnabled="{Binding !IsRunning}"/>
+                                    </StackPanel>
+
+                                    <!-- Report -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Biểu mẫu báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding FilteredReports}" SelectedItem="{Binding SelectedReport, Mode=TwoWay}" IsEnabled="{Binding !IsRunning}"/>
+                                    </StackPanel>
+
+                                    <!-- Assign Org -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Đơn vị giao:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding AssignOrganizations}" SelectedItem="{Binding SelectedAssignOrg, Mode=TwoWay}" IsEnabled="{Binding !IsRunning}"/>
+                                    </StackPanel>
+
+                                    <!-- Period Type -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Kiểu kỳ báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding PeriodTypes}" SelectedItem="{Binding SelectedPeriodType, Mode=TwoWay}"/>
+                                    </StackPanel>
+
+                                    <!-- Dynamic Range Panels based on SelectedPeriodType -->
+                                    <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0 4">
+                                        <StackPanel Spacing="8">
+                                            <!-- Daily -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo ngày'}" Spacing="6">
+                                                <TextBlock Text="Khoảng ngày cần thu hồi:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <StackPanel Spacing="6">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Từ ngày:" FontSize="11" Foreground="#64748B"/>
+                                                        <DatePicker SelectedDate="{Binding DateFrom, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                    </StackPanel>
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Đến ngày:" FontSize="11" Foreground="#64748B"/>
+                                                        <DatePicker SelectedDate="{Binding DateTo, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Weekly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo tuần'}" Spacing="6">
+                                                <TextBlock Text="Khoảng tuần cần thu hồi:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding WeekYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                        <TextBlock Text="Từ tuần:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding WeekFrom, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến tuần:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding WeekTo, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Monthly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo tháng'}" Spacing="6">
+                                                <TextBlock Text="Khoảng tháng cần thu hồi:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding MonthYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                        <TextBlock Text="Từ tháng:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding MonthFrom, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến tháng:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding MonthTo, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Quarterly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo quý'}" Spacing="6">
+                                                <TextBlock Text="Khoảng quý cần thu hồi:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding QuarterYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                        <TextBlock Text="Từ quý:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding QuarterFrom, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến quý:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding QuarterTo, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- 6-Month -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo 6 tháng'}" Spacing="6">
+                                                <TextBlock Text="Kỳ 6 tháng cần thu hồi:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding HalfYearYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Kỳ:" FontSize="11" Foreground="#64748B"/>
+                                                        <ComboBox ItemsSource="{Binding HalfYearOptions}" SelectedItem="{Binding SelectedHalfYearOption, Mode=TwoWay}"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Yearly -->
+                                            <StackPanel IsVisible="{Binding SelectedPeriodType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter='Báo cáo năm'}" Spacing="6">
+                                                <TextBlock Text="Khoảng năm cần thu hồi:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                        <TextBlock Text="Từ năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding YearFrom, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                                        <TextBlock Text="Đến năm:" FontSize="11" Foreground="#64748B"/>
+                                                        <NumericUpDown Value="{Binding YearTo, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Notification Option -->
+                                    <CheckBox Content="Bật thông báo / Ghi log thu hồi trên hệ thống" IsChecked="{Binding IsSendNotification, Mode=TwoWay}" Margin="0 4 0 2" ToolTip.Tip="Hệ thống IOC tự động ghi nhận nhật ký thu hồi vào danh sách thông báo của tài khoản"/>
+
+
+                                    <!-- Action Buttons -->
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0 8 0 0">
+                                        <Button Classes="danger" Width="320"
+                                                Click="OnStartRevokeClick" IsEnabled="{Binding CanStartRevoke}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                <TextBlock Text="🗑️"/>
+                                                <TextBlock Text="Bắt đầu thu hồi báo cáo đã giao" FontWeight="Bold"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Classes="secondary" Click="OnCancelRevokeClick" IsVisible="{Binding IsRunning}">
+                                            <TextBlock Text="Dừng"/>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Right Panel: Target Orgs filter & Log -->
+                        <Grid Grid.Column="1" RowDefinitions="300,*" Margin="8 0 0 0">
+                            <!-- Target Orgs Box -->
+                            <Border Grid.Row="0" Classes="card" Padding="14" Margin="0 0 0 8">
+                                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0 0 0 8">
+                                        <TextBlock Grid.Column="0" Text="🏢 LỌC ĐƠN VỊ THU HỒI" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnSelectAllRevokeOrgsClick" Margin="0 0 6 0" IsEnabled="{Binding !IsRunning}">
+                                            <TextBlock Text="Chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="2" Classes="secondary" Click="OnDeselectAllRevokeOrgsClick" IsEnabled="{Binding !IsRunning}">
+                                            <TextBlock Text="Bỏ chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <TextBlock Grid.Row="1" Text="{Binding RecipientStatusText}" TextWrapping="Wrap"
+                                               Foreground="#64748B" FontSize="12" Margin="0 0 0 8"/>
+                                    <!-- Filter / Search TextBox -->
+                                    <TextBox Grid.Row="2" Text="{Binding OrgSearchText, Mode=TwoWay}"
+                                             PlaceholderText="🔍 Tìm kiếm nhanh đơn vị (nhập tên hoặc mã)..." 
+                                             Margin="0 0 0 8" FontSize="12"/>
+                                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" IsEnabled="{Binding !IsRunning}">
+                                        <ItemsControl ItemsSource="{Binding Organizations}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="models:OrgItem">
+                                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0 3">
+                                                        <TextBlock Text="{Binding DisplayText}" FontSize="12"/>
+                                                    </CheckBox>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+
+                            <!-- Real-time Execution Log -->
+                            <Border Grid.Row="1" Classes="card" Padding="14">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="📝 NHẬT KÝ THU HỒI" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnClearRevokeLogClick">
+                                            <TextBlock Text="Xóa log" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <TextBox Grid.Row="1" Text="{Binding LogText}" IsReadOnly="True" 
+                                             FontFamily="Consolas" FontSize="11" 
+                                             TextWrapping="Wrap" AcceptsReturn="True" 
+                                             Background="#F8FAFC" BorderBrush="#E2E8F0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ============================================================ -->
+                <!-- TAB 3: XÓA & QUẢN LÝ DANH MỤC CHỈ TIÊU                        -->
+                <!-- ============================================================ -->
+                <TabItem Header="🗂️ Quản Lý &amp; Xóa Danh Mục" DataContext="{Binding CatalogVM}">
+                    <Grid ColumnDefinitions="*,440" Margin="8">
+                        
+                        <!-- Left Panel: Tree View of Indicators -->
+                        <Border Grid.Column="0" Classes="card" Padding="16" Margin="0 0 8 0">
+                            <Grid RowDefinitions="Auto,Auto,*">
+                                <!-- Top Selection Bar (Left-Aligned) -->
+                                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0 0 0 10">
+                                    <TextBlock Grid.Column="0" Text="Phân loại danh mục:" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12" Margin="0 0 8 0"/>
+                                    <ComboBox Grid.Column="1" ItemsSource="{Binding CatalogTypes}" SelectedItem="{Binding SelectedCatalogType, Mode=TwoWay}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Key}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="2" Classes="primary" Click="OnLoadCatalogTreeClick" Margin="10 0 0 0" IsEnabled="{Binding !IsLoadingTree}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="🔄"/>
+                                            <TextBlock Text="Tải danh mục"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <!-- Tree Action Toolbar -->
+                                <Border Grid.Row="1" Background="#F1F5F9" CornerRadius="6" Padding="8 6" Margin="0 0 0 8">
+                                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*">
+                                        <Button Grid.Column="0" Classes="secondary" Click="OnSelectAllCatalogClick" Margin="0 0 6 0">
+                                            <TextBlock Text="Chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnDeselectAllCatalogClick" Margin="0 0 6 0">
+                                            <TextBlock Text="Bỏ chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="2" Classes="secondary" Click="OnExpandAllCatalogClick" Margin="0 0 6 0">
+                                            <TextBlock Text="Mở rộng" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="3" Classes="secondary" Click="OnCollapseAllCatalogClick">
+                                            <TextBlock Text="Thu gọn" FontSize="11"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11" Foreground="#475569">
+                                            <Run Text="Tổng: "/>
+                                            <Run Text="{Binding TotalItemsCount}" FontWeight="Bold"/>
+                                            <Run Text=" mục | Đã chọn: "/>
+                                            <Run Text="{Binding CheckedItemsCount}" FontWeight="Bold" Foreground="#DC2626"/>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Tree Content -->
+                                <TreeView Grid.Row="2" ItemsSource="{Binding RootNodes}" Background="#FFFFFF">
+                                    <TreeView.ItemTemplate>
+                                        <TreeDataTemplate DataType="models:CatalogNodeItem" ItemsSource="{Binding Children}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Margin="0 0 4 0"/>
+                                                <TextBlock Text="{Binding DisplayText}" FontSize="12" Foreground="#0F172A"/>
+                                            </StackPanel>
+                                        </TreeDataTemplate>
+                                    </TreeView.ItemTemplate>
+                                </TreeView>
+                            </Grid>
+                        </Border>
+
+                        <!-- Right Panel: Action Confirmation & Real-time Log -->
+                        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="8 0 0 0">
+                            <!-- Deletion Action Box -->
+                            <Border Grid.Row="0" Classes="card" Padding="14" Margin="0 0 0 8">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="🗑️ THAO TÁC XÓA CHỈ TIÊU" FontSize="13" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Left"/>
+                                    <TextBlock Text="Cơ chế xóa đệ quy an toàn: Xóa toàn bộ chỉ tiêu con trước rồi mới xóa chỉ tiêu cha để tránh lỗi ràng buộc cơ sở dữ liệu."
+                                               FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                                    
+                                    <Button Classes="danger" HorizontalAlignment="Stretch"
+                                            Click="OnDeleteCatalogNodesClick"
+                                            IsEnabled="{Binding !IsDeleting}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="🗑️"/>
+                                            <TextBlock Text="Xóa các chỉ tiêu đã chọn" FontWeight="Bold"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Real-time Log -->
+                            <Border Grid.Row="1" Classes="card" Padding="14">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="📝 NHẬT KÝ XÓA DANH MỤC" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnClearCatalogLogClick">
+                                            <TextBlock Text="Xóa log" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <TextBox Grid.Row="1" Text="{Binding LogText}" IsReadOnly="True" 
+                                             FontFamily="Consolas" FontSize="11" 
+                                             TextWrapping="Wrap" AcceptsReturn="True" 
+                                             Background="#F8FAFC" BorderBrush="#E2E8F0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+            
+                <!-- ============================================================ -->
+                <!-- TAB 4: LƯU DỮ LIỆU BÁO CÁO VÀO DATABASE -->
+                <!-- ============================================================ -->
+                <TabItem Header="💾 Lưu Dữ Liệu vào DB" DataContext="{Binding SaveDbVM}">
+                    <Grid ColumnDefinitions="540,*" Margin="8">
+                        
+                        <!-- Left Panel: DB Settings, Report, Period, Execution Controls -->
+                        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0 0 8 0">
+                            <StackPanel Spacing="10">
+                                
+                                <!-- 1. Database Connection Card -->
+                                <Border Classes="card" Padding="14">
+                                    <StackPanel Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Grid.Column="0" Text="🐘 CẤU HÌNH POSTGRESQL" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding DbStatusMessage}" FontSize="11" FontWeight="Medium"
+                                                       Foreground="#059669" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        
+                                        <Grid ColumnDefinitions="2*,1*" RowDefinitions="Auto,Auto,Auto" Margin="0 4 0 0">
+                                            <!-- Host & Port -->
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0 0 6 6">
+                                                <TextBlock Text="Host (Máy chủ)" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbHost, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0 0 0 6">
+                                                <TextBlock Text="Port" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbPort, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+
+                                            <!-- Database & Schema -->
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0 0 6 6">
+                                                <TextBlock Text="Database Name" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbName, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="0 0 0 6">
+                                                <TextBlock Text="Schema" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbSchema, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+
+                                            <!-- User & Password -->
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0 0 6 0">
+                                                <TextBlock Text="Username" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbUser, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="0 0 0 0">
+                                                <TextBlock Text="Password" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbPassword, Mode=TwoWay}" PasswordChar="•" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- DB Actions -->
+                                        <Grid ColumnDefinitions="*,*" Margin="0 4 0 0">
+                                            <Button Grid.Column="0" Classes="secondary" Margin="0 0 4 0"
+                                                    Click="OnTestDbConnectionClick" IsEnabled="{Binding !IsRunning}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                                    <TextBlock Text="🔍" FontSize="11"/>
+                                                    <TextBlock Text="Kiểm tra kết nối" FontSize="11" FontWeight="SemiBold"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="1" Classes="secondary" Margin="4 0 0 0"
+                                                    Click="OnEnsureTablesClick" IsEnabled="{Binding !IsRunning}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                                    <TextBlock Text="🛠️" FontSize="11"/>
+                                                    <TextBlock Text="Khởi tạo bảng DB" FontSize="11" FontWeight="SemiBold"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 2. Select Report & Periods Card -->
+                                <Border Classes="card" Padding="14" IsEnabled="{Binding !IsRunning}">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="📊 BIỂU MẪU BÁO CÁO &amp; CHU KỲ" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A"/>
+
+                                        <!-- Report Dropdown -->
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Biểu mẫu báo cáo:" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                            <ComboBox ItemsSource="{Binding Reports}" SelectedItem="{Binding SelectedReport, Mode=TwoWay}"
+                                                      IsEnabled="{Binding !IsRunning}" HorizontalAlignment="Stretch" Padding="10 8">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:ReportItem">
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <TextBlock Text="[" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                            <TextBlock Text="{Binding ObjCode}" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                            <TextBlock Text="]" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                            <TextBlock Text="{Binding ObjName}" Foreground="#0F172A"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Assigning organization -->
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Đơn vị giao:" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                            <ComboBox ItemsSource="{Binding Recipients.AssignOrganizations}"
+                                                      SelectedItem="{Binding Recipients.SelectedAssignOrg, Mode=TwoWay}"
+                                                      IsEnabled="{Binding !IsRunning}" HorizontalAlignment="Stretch" Padding="10 8"/>
+                                            <TextBlock Text="{Binding Recipients.StatusText}" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <!-- Period Type Selection -->
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Kiểu kỳ báo cáo:" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                            <ComboBox ItemsSource="{Binding PeriodTypes}" SelectedItem="{Binding SelectedPeriodType, Mode=TwoWay}"
+                                                      HorizontalAlignment="Stretch" Padding="10 8"/>
+                                        </StackPanel>
+
+                                        <!-- Dynamic Range Panels based on SelectedPeriodType (Identical to Tab 1) -->
+                                        <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0 4">
+                                            <StackPanel Spacing="8">
+                                                <!-- Daily -->
+                                                <StackPanel IsVisible="{Binding IsDayType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng ngày:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="3" Margin="0 0 4 0">
+                                                            <TextBlock Text="Từ ngày:" FontSize="11" Foreground="#64748B"/>
+                                                            <DatePicker SelectedDate="{Binding DateFrom, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="3" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến ngày:" FontSize="11" Foreground="#64748B"/>
+                                                            <DatePicker SelectedDate="{Binding DateTo, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Weekly -->
+                                                <StackPanel IsVisible="{Binding IsWeekType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng tuần:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding WeekYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                            <TextBlock Text="Từ tuần:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding WeekFrom, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến tuần:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding WeekTo, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Monthly -->
+                                                <StackPanel IsVisible="{Binding IsMonthType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng tháng:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding MonthYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                            <TextBlock Text="Từ tháng:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding MonthFrom, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến tháng:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding MonthTo, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Quarterly -->
+                                                <StackPanel IsVisible="{Binding IsQuarterType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng quý:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding QuarterYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                            <TextBlock Text="Từ quý:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding QuarterFrom, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến quý:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding QuarterTo, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- 6-Month -->
+                                                <StackPanel IsVisible="{Binding IsHalfYearType}" Spacing="6">
+                                                    <TextBlock Text="Chọn kỳ 6 tháng:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding HalfYearYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                                            <TextBlock Text="Kỳ:" FontSize="11" Foreground="#64748B"/>
+                                                            <ComboBox ItemsSource="{Binding HalfYearOptions}" SelectedItem="{Binding SelectedHalfYearOption, Mode=TwoWay}"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Yearly -->
+                                                <StackPanel IsVisible="{Binding IsYearType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng năm:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Từ năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding YearFrom, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding YearTo, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 3. Execution Control Card -->
+                                <Border Classes="card" Padding="14">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="🚀 ĐIỀU KHIỂN TIẾN TRÌNH" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A"/>
+
+                                        <!-- Action Buttons -->
+                                        <Grid ColumnDefinitions="2*,1*">
+                                            <Button Grid.Column="0" Classes="primary" Margin="0 0 4 0"
+                                                    Click="OnStartSaveDbBackupClick"
+                                                    IsEnabled="{Binding CanStartExecution}">
+                                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                    <TextBlock Text="💾" FontSize="14"/>
+                                                    <TextBlock Text="Bắt đầu lưu vào DB" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="1" Classes="danger" Margin="4 0 0 0"
+                                                    Click="OnStopSaveDbBackupClick"
+                                                    IsEnabled="{Binding IsRunning}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                                    <TextBlock Text="⏹️" FontSize="12"/>
+                                                    <TextBlock Text="Dừng" FontWeight="SemiBold"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+
+                                        <!-- Progress Bar & Status -->
+                                        <StackPanel Spacing="4">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Grid.Column="0" Text="{Binding ProgressText}" FontSize="11" Foreground="#475569" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ProgressPercentage, StringFormat='{}{0}%'}" FontSize="11" FontWeight="Bold" Foreground="#1E40AF"/>
+                                            </Grid>
+                                            <ProgressBar Value="{Binding ProgressPercentage}" Minimum="0" Maximum="100" Height="8" CornerRadius="4" Foreground="#1E40AF"/>
+                                        </StackPanel>
+
+                                        <!-- Live Statistics Badge -->
+                                        <Grid ColumnDefinitions="*,*,*" Margin="0 4 0 0">
+                                            <Border Grid.Column="0" Background="#EFF6FF" CornerRadius="6" Padding="6" Margin="0 0 2 0">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalIndicators}" FontSize="13" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Tổng chỉ tiêu" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="1" Background="#ECFDF5" CornerRadius="6" Padding="6" Margin="2 0 2 0">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalInsertedOrUpdated}" FontSize="13" FontWeight="Bold" Foreground="#059669" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Đã lưu DB" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="2" Background="#FEF2F2" CornerRadius="6" Padding="6" Margin="2 0 0 0">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalFailed}" FontSize="13" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Thất bại" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Right Panel: Unit List & Real-time Live Log -->
+                        <Grid Grid.Column="1" RowDefinitions="300,*" Margin="8 0 0 0">
+                            
+                            <!-- Unit Selection Card -->
+                            <Border Grid.Row="0" Classes="card" Padding="14" Margin="0 0 0 8" IsEnabled="{Binding !IsRunning}">
+                                <Grid RowDefinitions="Auto,Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="🏢 DANH SÁCH ĐƠN VỊ THỰC HIỆN" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding SelectedUnitsCount, StringFormat='Đã chọn: {0} đơn vị'}" FontSize="11" Foreground="#059669" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- Search and Select Buttons -->
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0 0 0 6">
+                                        <TextBox Grid.Column="0" Text="{Binding SearchOrgText, Mode=TwoWay}" PlaceholderText="🔍 Tìm kiếm tên / mã đơn vị..." FontSize="11" Padding="8 5" Margin="0 0 6 0"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnSelectAllSaveDbOrgsClick" Margin="0 0 4 0">
+                                            <TextBlock Text="Chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="2" Classes="secondary" Click="OnDeselectAllSaveDbOrgsClick">
+                                            <TextBlock Text="Bỏ chọn" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+
+                                    <!-- Units List -->
+                                    <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl ItemsSource="{Binding Organizations}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:OrgItem">
+                                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0 3">
+                                                            <TextBlock Text="{Binding DisplayText}" FontSize="12"/>
+                                                        </CheckBox>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Real-time Live Log Card -->
+                            <Border Grid.Row="1" Classes="card" Padding="14">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="📋 NHẬT KÝ TIẾN TRÌNH &amp; LỊCH SỬ GHI DB" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnClearSaveDbLogClick">
+                                            <TextBlock Text="Xóa log" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+
+                                    <!-- Live Log Console with Dark Style preventing white on hover -->
+                                    <TextBox Grid.Row="1" Text="{Binding LogText}" Classes="console-log" IsReadOnly="True"
+                                             FontFamily="Consolas" FontSize="11"
+                                             TextWrapping="Wrap" AcceptsReturn="True"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ============================================================ -->
+                <!-- TAB 5: GHI DỮ LIỆU TỪ DB VÀO BÁO CÁO & QUY TRÌNH HÀNG LOẠT -->
+                <!-- ============================================================ -->
+                <TabItem Header="📤 Ghi Dữ Liệu vào Báo Cáo" DataContext="{Binding WriteDbVM}">
+                    <Grid ColumnDefinitions="540,*" Margin="8">
+                        
+                        <!-- Left Panel: DB Settings, Report, Period, Execution Controls -->
+                        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0 0 8 0">
+                            <StackPanel Spacing="10">
+                                
+                                <!-- 1. Database Connection Card -->
+                                <Border Classes="card" Padding="14">
+                                    <StackPanel Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Grid.Column="0" Text="🐘 CẤU HÌNH POSTGRESQL" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding DbStatusMessage}" FontSize="11" FontWeight="Medium"
+                                                       Foreground="#059669" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        
+                                        <Grid ColumnDefinitions="2*,1*" RowDefinitions="Auto,Auto,Auto" Margin="0 4 0 0">
+                                            <!-- Host & Port -->
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0 0 6 6">
+                                                <TextBlock Text="Host (Máy chủ)" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbHost, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0 0 0 6">
+                                                <TextBlock Text="Port" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbPort, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+
+                                            <!-- Database & Schema -->
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0 0 6 6">
+                                                <TextBlock Text="Database Name" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbName, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="0 0 0 6">
+                                                <TextBlock Text="Schema" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbSchema, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+
+                                            <!-- User & Password -->
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0 0 6 0">
+                                                <TextBlock Text="Username" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbUser, Mode=TwoWay}" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="0 0 0 0">
+                                                <TextBlock Text="Password" FontSize="11" Foreground="#64748B" Margin="0 0 0 2"/>
+                                                <TextBox Text="{Binding DbPassword, Mode=TwoWay}" PasswordChar="•" FontSize="12" Padding="8 6"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- DB Actions -->
+                                        <Button Classes="secondary" HorizontalAlignment="Stretch" Margin="0 4 0 0"
+                                                Click="OnTestWriteDbConnectionClick" IsEnabled="{Binding !IsRunning}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                                <TextBlock Text="🔍" FontSize="11"/>
+                                                <TextBlock Text="Kiểm tra kết nối DB" FontSize="11" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 2. Select Report & Periods Card -->
+                                <Border Classes="card" Padding="14" IsEnabled="{Binding !IsRunning}">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="📊 BIỂU MẪU BÁO CÁO &amp; CHU KỲ" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A"/>
+
+                                        <!-- Report Dropdown -->
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Biểu mẫu báo cáo:" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                            <ComboBox ItemsSource="{Binding Reports}" SelectedItem="{Binding SelectedReport, Mode=TwoWay}"
+                                                      IsEnabled="{Binding !IsRunning}" HorizontalAlignment="Stretch" Padding="10 8">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:ReportItem">
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <TextBlock Text="[" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                            <TextBlock Text="{Binding ObjCode}" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                            <TextBlock Text="]" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                            <TextBlock Text="{Binding ObjName}" Foreground="#0F172A"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Assigning organization -->
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Đơn vị giao:" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                            <ComboBox ItemsSource="{Binding Recipients.AssignOrganizations}"
+                                                      SelectedItem="{Binding Recipients.SelectedAssignOrg, Mode=TwoWay}"
+                                                      IsEnabled="{Binding !IsRunning}" HorizontalAlignment="Stretch" Padding="10 8"/>
+                                            <TextBlock Text="{Binding Recipients.StatusText}" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <!-- Period Type Selection -->
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Kiểu kỳ báo cáo:" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                            <ComboBox ItemsSource="{Binding PeriodTypes}" SelectedItem="{Binding SelectedPeriodType, Mode=TwoWay}"
+                                                      HorizontalAlignment="Stretch" Padding="10 8"/>
+                                        </StackPanel>
+
+                                        <!-- Dynamic Range Panels based on SelectedPeriodType (Identical to Tab 4) -->
+                                        <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0 4">
+                                            <StackPanel Spacing="8">
+                                                <!-- Daily -->
+                                                <StackPanel IsVisible="{Binding IsDayType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng ngày:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="3" Margin="0 0 4 0">
+                                                            <TextBlock Text="Từ ngày:" FontSize="11" Foreground="#64748B"/>
+                                                            <DatePicker SelectedDate="{Binding DateFrom, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="3" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến ngày:" FontSize="11" Foreground="#64748B"/>
+                                                            <DatePicker SelectedDate="{Binding DateTo, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Weekly -->
+                                                <StackPanel IsVisible="{Binding IsWeekType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng tuần:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding WeekYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                            <TextBlock Text="Từ tuần:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding WeekFrom, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Spacing="4" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến tuần:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding WeekTo, Mode=TwoWay}" Minimum="1" Maximum="53" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Monthly -->
+                                                <StackPanel IsVisible="{Binding IsMonthType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng tháng:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding MonthYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                            <TextBlock Text="Từ tháng:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding MonthFrom, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến tháng:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding MonthTo, Mode=TwoWay}" Minimum="1" Maximum="12" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Quarterly -->
+                                                <StackPanel IsVisible="{Binding IsQuarterType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng quý:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding QuarterYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Spacing="4" Margin="4 0 4 0">
+                                                            <TextBlock Text="Từ quý:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding QuarterFrom, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến quý:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding QuarterTo, Mode=TwoWay}" Minimum="1" Maximum="4" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- 6-Month -->
+                                                <StackPanel IsVisible="{Binding IsHalfYearType}" Spacing="6">
+                                                    <TextBlock Text="Chọn kỳ 6 tháng:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding HalfYearYear, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Margin="4 0 0 0">
+                                                            <TextBlock Text="Kỳ:" FontSize="11" Foreground="#64748B"/>
+                                                            <ComboBox ItemsSource="{Binding HalfYearOptions}" SelectedItem="{Binding SelectedHalfYearOption, Mode=TwoWay}"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!-- Yearly -->
+                                                <StackPanel IsVisible="{Binding IsYearType}" Spacing="6">
+                                                    <TextBlock Text="Chọn khoảng năm:" FontWeight="SemiBold" FontSize="11" Foreground="#334155" HorizontalAlignment="Left"/>
+                                                    <Grid ColumnDefinitions="*,*">
+                                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0 0 4 0">
+                                                            <TextBlock Text="Từ năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding YearFrom, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Margin="4 0 0 0">
+                                                            <TextBlock Text="Đến năm:" FontSize="11" Foreground="#64748B"/>
+                                                            <NumericUpDown Value="{Binding YearTo, Mode=TwoWay}" Minimum="1900" Maximum="2035" FormatString="0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 3. Execution Control Card -->
+                                <Border Classes="card" Padding="14">
+                                    <StackPanel Spacing="10">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Grid.Column="0" Text="🚀 ĐIỀU KHIỂN TIẾN TRÌNH" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <TextBlock Text="⚡ Số luồng:" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#475569"/>
+                                                <NumericUpDown Value="{Binding ThreadCount, Mode=TwoWay}" Minimum="1" Maximum="20" FormatString="0" Width="85" Height="28" FontSize="11" Padding="4 2"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- Workflow Checkboxes: Ghi DB -> Dựa vào trạng thái -> Xóa thông báo -->
+                                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10 8">
+                                            <StackPanel Spacing="6">
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsWriteData, Mode=TwoWay}" Margin="0" ToolTip.Tip="Tích chọn để đọc số liệu từ DB và ghi vào báo cáo IOC">
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <TextBlock Text="📥" FontSize="12"/>
+                                                            <TextBlock Text="Ghi dữ liệu" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A"/>
+                                                        </StackPanel>
+                                                    </CheckBox>
+                                                    <CheckBox Grid.Column="1" IsChecked="{Binding IsBasedOnReportStatus, Mode=TwoWay}" Margin="0" ToolTip.Tip="Tự động xử lý quy trình dựa vào trạng thái báo cáo lưu trong DB (0: Bỏ qua; 1: Ghi dữ liệu; 2: Ghi + Trình; 3: Ghi + Trình + Gửi)">
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <TextBlock Text="⚙️" FontSize="12"/>
+                                                            <TextBlock Text="Dựa vào Trạng thái báo cáo" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A"/>
+                                                        </StackPanel>
+                                                    </CheckBox>
+                                                </Grid>
+
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsDeleteNotification, Mode=TwoWay}" Margin="0" ToolTip.Tip="Tự động xóa thông báo liên quan theo trạng thái báo cáo (Đã giao, Đã trình)">
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <TextBlock Text="🗑️" FontSize="12"/>
+                                                            <TextBlock Text="Xóa thông báo" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A"/>
+                                                        </StackPanel>
+                                                    </CheckBox>
+                                                    <CheckBox Grid.Column="1" IsChecked="{Binding IsSendNotification, Mode=TwoWay}" Margin="0" ToolTip.Tip="Bật/Tắt gửi thông báo đẩy đến tài khoản lãnh đạo / cấp trên khi trình hoặc gửi báo cáo">
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <TextBlock Text="🔔" FontSize="12"/>
+                                                            <TextBlock Text="Bật thông báo khi Trình/Gửi" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A"/>
+                                                        </StackPanel>
+                                                    </CheckBox>
+                                                </Grid>
+
+                                                <TextBox Text="{Binding LeaderOpinion, Mode=TwoWay}"
+                                                         IsVisible="{Binding IsBasedOnReportStatus}"
+                                                         PlaceholderText="Ý kiến trình lãnh đạo (dùng cho báo cáo trạng thái 2 &amp; 3)..."
+                                                         FontSize="11" Height="28" Padding="6 4"
+                                                         Margin="0 2 0 0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <!-- Action Buttons: Ghi DB + Dừng (Giống hệt Tab 4) -->
+                                        <Grid ColumnDefinitions="2*,1*">
+                                            <Button Grid.Column="0" Classes="primary" Margin="0 0 4 0"
+                                                    Click="OnStartWriteDbClick"
+                                                    IsEnabled="{Binding CanStartExecution}">
+                                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                    <TextBlock Text="📤" FontSize="14"/>
+                                                    <TextBlock Text="Ghi dữ liệu từ DB vào Báo cáo" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="1" Classes="danger" Margin="4 0 0 0"
+                                                    Click="OnStopWriteDbClick"
+                                                    IsEnabled="{Binding IsRunning}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                                    <TextBlock Text="⏹️" FontSize="12"/>
+                                                    <TextBlock Text="Dừng" FontWeight="SemiBold"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+
+                                        <!-- Progress Bar & Status -->
+                                        <StackPanel Spacing="4">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <TextBlock Grid.Column="0" Text="{Binding ProgressText}" FontSize="11" Foreground="#475569" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ProgressPercentage, StringFormat='{}{0}%'}" FontSize="11" FontWeight="Bold" Foreground="#1E40AF"/>
+                                            </Grid>
+                                            <ProgressBar Value="{Binding ProgressPercentage}" Minimum="0" Maximum="100" Height="8" CornerRadius="4" Foreground="#1E40AF"/>
+                                        </StackPanel>
+
+                                        <!-- Live Statistics Badge -->
+                                        <Grid ColumnDefinitions="*,*,*" Margin="0 4 0 0">
+                                            <Border Grid.Column="0" Background="#EFF6FF" CornerRadius="6" Padding="6" Margin="0 0 2 0">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalTasks}" FontSize="13" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Tổng tác vụ" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="1" Background="#ECFDF5" CornerRadius="6" Padding="6" Margin="2 0 2 0">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalSuccess}" FontSize="13" FontWeight="Bold" Foreground="#059669" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Thành công" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Column="2" Background="#FEF2F2" CornerRadius="6" Padding="6" Margin="2 0 0 0">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalFailed}" FontSize="13" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Thất bại" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Right Panel: Unit List & Real-time Live Log -->
+                        <Grid Grid.Column="1" RowDefinitions="300,*" Margin="8 0 0 0">
+                            
+                            <!-- Unit Selection Card -->
+                            <Border Grid.Row="0" Classes="card" Padding="14" Margin="0 0 0 8" IsEnabled="{Binding !IsRunning}">
+                                <Grid RowDefinitions="Auto,Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="🏢 DANH SÁCH ĐƠN VỊ THỰC HIỆN" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding SelectedUnitsCount, StringFormat='Đã chọn: {0} đơn vị'}" FontSize="11" Foreground="#059669" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- Search and Select Buttons -->
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0 0 0 6">
+                                        <TextBox Grid.Column="0" Text="{Binding SearchOrgText, Mode=TwoWay}" PlaceholderText="🔍 Tìm kiếm tên / mã đơn vị..." FontSize="11" Padding="8 5" Margin="0 0 6 0"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnSelectAllWriteDbOrgsClick" Margin="0 0 4 0">
+                                            <TextBlock Text="Chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="2" Classes="secondary" Click="OnDeselectAllWriteDbOrgsClick">
+                                            <TextBlock Text="Bỏ chọn" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+
+                                    <!-- Units List -->
+                                    <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl ItemsSource="{Binding Organizations}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:OrgItem">
+                                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0 3">
+                                                            <TextBlock Text="{Binding DisplayText}" FontSize="12"/>
+                                                        </CheckBox>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Real-time Live Log Card -->
+                            <Border Grid.Row="1" Classes="card" Padding="14">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="📋 NHẬT KÝ TIẾN TRÌNH &amp; KẾT QUẢ GHI BÁO CÁO" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnClearWriteDbLogClick">
+                                            <TextBlock Text="Xóa log" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+
+                                    <!-- Live Log Console with Dark Style preventing white on hover -->
+                                    <TextBox Grid.Row="1" Text="{Binding LogText}" Classes="console-log" IsReadOnly="True"
+                                             FontFamily="Consolas" FontSize="11"
+                                             TextWrapping="Wrap" AcceptsReturn="True"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ============================================================ -->
+                <!-- TAB 6: XÓA THÔNG BÁO                                         -->
+                <!-- ============================================================ -->
+                <TabItem Header="🗑️ Xóa Thông Báo" DataContext="{Binding DeleteNotifVM}">
+                    <Grid ColumnDefinitions="480,*" Margin="8">
+
+                        <!-- Left Panel: Delete Notification Parameters (Clean Left-Aligned Layout matching Tab 2) -->
+                        <Border Grid.Column="0" Classes="card" Padding="18" Margin="0 0 8 0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="🗑️ THAM SỐ XÓA THÔNG BÁO" FontSize="14" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Left"/>
+                                    <Separator Height="1" Background="#E2E8F0" Margin="0 0 0 4"/>
+
+                                    <!-- Category Selection (Nhóm báo cáo) -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Nhóm báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                    </StackPanel>
+
+                                    <!-- Report Selection (Biểu mẫu báo cáo) -->
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Biểu mẫu báo cáo:" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                        <ComboBox ItemsSource="{Binding FilteredReports}" SelectedItem="{Binding SelectedReport, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                    </StackPanel>
+
+                                    <!-- Date Range Panel -->
+                                    <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="Khoảng thời gian cần xóa:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" HorizontalAlignment="Left"/>
+                                            <StackPanel Spacing="6">
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="Từ ngày:" FontSize="11" Foreground="#64748B"/>
+                                                    <DatePicker SelectedDate="{Binding DateFrom, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                </StackPanel>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="Đến ngày:" FontSize="11" Foreground="#64748B"/>
+                                                    <DatePicker SelectedDate="{Binding DateTo, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Batch Size -->
+                                    <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Cỡ lô xóa mỗi lượt (batch):" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Left"/>
+                                            <NumericUpDown Value="{Binding BatchSize, Mode=TwoWay}" Minimum="5" Maximum="100" FormatString="0" HorizontalAlignment="Stretch"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Action Button: Start Delete / Stop -->
+                                    <Button Classes="danger" HorizontalAlignment="Stretch" Click="OnStartDeleteNotificationsClick" 
+                                            IsVisible="{Binding !IsRunning}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="🗑️"/>
+                                            <TextBlock Text="Bắt đầu xóa thông báo" FontWeight="Bold"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Classes="secondary" HorizontalAlignment="Stretch" Click="OnStopDeleteNotificationsClick" 
+                                            IsVisible="{Binding IsRunning}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="🛑"/>
+                                            <TextBlock Text="Dừng Lại" FontWeight="Bold" Foreground="#DC2626"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Right Column: Accounts Selection (Top) & Real-time Log (Bottom) -->
+                        <Grid Grid.Column="1" RowDefinitions="*,*">
+                            
+                            <!-- Top Card: Lọc / Chọn tài khoản cần xóa thông báo -->
+                            <Border Grid.Row="0" Classes="card" Padding="14" Margin="0 0 0 8">
+                                <Grid RowDefinitions="Auto,Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0 0 0 8">
+                                        <TextBlock Grid.Column="0" Text="👤 CHỌN TÀI KHOẢN CẦN XÓA THÔNG BÁO" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnSelectAllDeleteNotifAccountsClick" Margin="0 0 6 0">
+                                            <TextBlock Text="Chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                        <Button Grid.Column="2" Classes="secondary" Click="OnDeselectAllDeleteNotifAccountsClick">
+                                            <TextBlock Text="Bỏ chọn tất cả" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <!-- Filter / Search TextBox -->
+                                    <TextBox Grid.Row="1" Text="{Binding AccountSearchText, Mode=TwoWay}" 
+                                             PlaceholderText="🔍 Tìm kiếm nhanh tài khoản (nhập tên đơn vị, username hoặc mã)..." 
+                                             Margin="0 0 0 8" FontSize="12"/>
+                                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding Accounts}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="models:UnitAccount">
+                                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0 3">
+                                                        <TextBlock Text="{Binding DisplayText}" FontSize="12"/>
+                                                    </CheckBox>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+
+                            <!-- Bottom Card: Real-time Execution Log -->
+                            <Border Grid.Row="1" Classes="card" Padding="14">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 6">
+                                        <TextBlock Grid.Column="0" Text="📝 NHẬT KÝ XÓA THÔNG BÁO" FontSize="13" FontWeight="Bold" Foreground="#1E3A8A" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Classes="secondary" Click="OnClearDeleteNotifLogClick">
+                                            <TextBlock Text="Xóa log" FontSize="11"/>
+                                        </Button>
+                                    </Grid>
+                                    <TextBox Grid.Row="1" Text="{Binding LogText}" IsReadOnly="True" 
+                                             FontFamily="Consolas" FontSize="11" 
+                                             TextWrapping="Wrap" AcceptsReturn="True" 
+                                             Background="#F8FAFC" BorderBrush="#E2E8F0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+            </TabControl>
+
+            <!-- Bottom Status Bar -->
+            <Border Grid.Row="2" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="0 1 0 0" Padding="16 8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="Hệ thống tự động hóa VSR Tool • Sẵn sàng làm việc" FontSize="12" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="IOC Hà Tĩnh • Phiên bản 2.0" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,227 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:VSRAuto.Controls"
+        x:Class="VSRAuto.MainWindow"
+        Title="VSR Auto — Tác vụ API tự động"
+        Width="1150" Height="760" MinWidth="860" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="Border.card"><Setter Property="Padding" Value="14" /><Setter Property="CornerRadius" Value="8" /><Setter Property="BorderBrush" Value="#E0E0E6" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Background" Value="#FAFAFC" /></Style>
+    <Style Selector="TextBlock.h"><Setter Property="FontSize" Value="14" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="#2B3A55" /></Style>
+    <Style Selector="TextBlock.hint"><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="#707080" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+    <Style Selector="TabItem"><Setter Property="FontSize" Value="15" /><Setter Property="Padding" Value="14,8" /></Style>
+    <Style Selector="TabControl.inner TabItem"><Setter Property="FontSize" Value="13" /><Setter Property="Padding" Value="10,6" /></Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="#2F6FED" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#1F5BD0" /><Setter Property="TextElement.Foreground" Value="White" /></Style>
+  </Window.Styles>
+  <Grid ColumnDefinitions="230,*" Margin="14" ColumnSpacing="14">
+    <DockPanel Grid.Column="0" LastChildFill="True">
+      <TextBlock DockPanel.Dock="Top" Text="Tác vụ" FontSize="20" FontWeight="Bold" Margin="0,0,0,8" />
+      <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
+        <Button Content="+ Tác vụ mới" Click="New_OnClick" HorizontalAlignment="Stretch" />
+        <Button Content="+ Mẫu VBCDDH" Click="Preset_OnClick" HorizontalAlignment="Stretch" />
+        <Button Content="Nhân bản" Click="Clone_OnClick" HorizontalAlignment="Stretch" />
+        <Button Content="Xóa" Click="Delete_OnClick" HorizontalAlignment="Stretch" />
+        <TextBlock x:Name="SchedulerStatus" Classes="hint" />
+      </StackPanel>
+      <ListBox x:Name="TaskList" SelectionChanged="TaskList_OnSelectionChanged" />
+    </DockPanel>
+
+    <Panel Grid.Column="1">
+    <TabControl>
+        <TabItem Header="Chung">
+          <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12" Margin="10">
+            <Border Classes="card"><StackPanel Spacing="10">
+              <TextBlock Classes="h" Text="Thông tin tác vụ" />
+              <TextBox x:Name="TName" PlaceholderText="Tên tác vụ" />
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <TextBlock Text="Hành động" VerticalAlignment="Center" />
+                <ComboBox x:Name="TAction" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="0">
+                  <ComboBoxItem Content="Chỉ tự lưu số liệu" />
+                  <ComboBoxItem Content="Lưu + trình lãnh đạo" />
+                  <ComboBoxItem Content="Lưu + trình lãnh đạo + gửi báo cáo" />
+                </ComboBox>
+              </Grid>
+              <CheckBox x:Name="TEnabled" Content="Bật tự chạy theo lịch" />
+              <CheckBox x:Name="TPartial" Content="Vẫn trình/gửi khi còn dòng API không khớp (mặc định: chỉ lưu, không trình/gửi)" />
+              <CheckBox x:Name="TTruncate" Content="Tự cắt bớt nội dung dài hơn độ dài tối đa của cột (thêm …) thay vì dừng không lưu" />
+            </StackPanel></Border>
+            <Border Grid.Row="1" Classes="card"><StackPanel Spacing="10">
+              <TextBlock Classes="h" Text="Báo cáo đích trên IOC" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <AutoCompleteBox x:Name="TIoc" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Tài khoản IOC" SelectionChanged="Ioc_OnSelectionChanged" />
+                <TextBox x:Name="TIocPass" Grid.Column="1" PlaceholderText="Mật khẩu IOC (trống = dùng mật khẩu đã lưu của VSR)" />
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <AutoCompleteBox x:Name="TReportCode" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Mã báo cáo (OBJ_CODE)" />
+                <Button Grid.Column="1" Content="Tải danh sách báo cáo" Click="LoadReports_OnClick" />
+              </Grid>
+              <Grid ColumnDefinitions="*" ColumnSpacing="8">
+                <ComboBox x:Name="TPeriodMode" HorizontalAlignment="Stretch" SelectedIndex="0">
+                  <ComboBoxItem Content="Chỉ điền báo cáo có kỳ mới nhất" />
+                  <ComboBoxItem Content="Điền tất cả các kỳ đang tồn tại" />
+                </ComboBox>
+              </Grid>
+              <TextBlock Classes="hint" TextWrapping="Wrap" Text="'Tất cả các kỳ' = mọi kỳ đang cần nhập trên IOC, điền từ cũ đến mới; nguồn API phải dùng {period_start}/{period_end}. Kỳ cũ đã qua ngày gửi sẽ được trình/gửi ngay." />
+            </StackPanel></Border>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+              <Button Content="Chạy thử toàn bộ (không ghi)" Click="DryRun_OnClick" />
+              <Button Content="Chạy ngay" Click="RunNow_OnClick" />
+              <TextBlock x:Name="LastRun" Classes="hint" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border Grid.Row="3" Classes="card"><DockPanel>
+              <TextBlock DockPanel.Dock="Top" Classes="h" Text="Nhật ký" Margin="0,0,0,8" />
+              <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+            </DockPanel></Border>
+          </Grid>
+        </TabItem>
+
+        <TabItem Header="Nguồn API">
+          <Grid RowDefinitions="Auto,Auto,3*,Auto,2*" RowSpacing="8" Margin="10">
+            <Grid ColumnDefinitions="100,*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+              <ComboBox x:Name="SMethod" SelectedIndex="0" HorizontalAlignment="Stretch"><ComboBoxItem Content="POST" /><ComboBoxItem Content="GET" /></ComboBox>
+              <TextBox x:Name="SUrl" Grid.Column="1" PlaceholderText="https://..." />
+              <Button Grid.Column="2" Content="Import cURL" Click="ImportCurl_OnClick" />
+              <Button Grid.Column="3" Content="Xuất cURL" Click="ExportCurl_OnClick" ToolTip.Tip="Tạo lệnh cURL để gửi cho người khác hoặc dán vào Postman (không kèm tài khoản, mật khẩu, token)" />
+              <Button Grid.Column="4" Classes="primary" Content="Gửi thử" Click="TestApi_OnClick" />
+              <Button Grid.Column="5" Content="Bảng mô phỏng" Click="Table_OnClick" />
+            </Grid>
+            <StackPanel Grid.Row="1" Spacing="6">
+              <TextBlock Classes="hint" Text="Biến ngày dùng được trong mọi giá trị: {today} {month_start} {month_end} {prev_month_start} {quarter_start} {year_start}… Định dạng: {today:yyyy-MM-dd} (mặc định dd/MM/yyyy)." />
+            </StackPanel>
+            <TabControl Grid.Row="2" Classes="inner" MinHeight="140">
+              <TabItem Header="Params">
+                <ScrollViewer><c:KeyValueEditor x:Name="SQuery" Margin="6" /></ScrollViewer>
+              </TabItem>
+              <TabItem Header="Xác thực">
+                <ScrollViewer><StackPanel Spacing="8" Margin="8">
+                  <ComboBox x:Name="SAuth" SelectedIndex="0" Width="240"><ComboBoxItem Content="Không xác thực" /><ComboBoxItem Content="Basic (user/mật khẩu)" /><ComboBoxItem Content="Bearer token" /><ComboBoxItem Content="API key (header riêng)" /><ComboBoxItem Content="Bearer — đăng nhập lấy token tự động" /><ComboBoxItem Content="Bearer — đăng nhập SSO (như trên web)" /></ComboBox>
+                  <TextBox x:Name="STokenUrl" PlaceholderText="Địa chỉ lấy token (kiểu đăng nhập lấy token), ví dụ https://máy-chủ/api/tokens. Kiểu SSO: https://motcua.hatinh.gov.vn/sso/wso2is" />
+                  <TextBox x:Name="SUser" PlaceholderText="Tên đăng nhập (Basic / đăng nhập lấy token)" />
+                  <TextBox x:Name="SSecret" PlaceholderText="Mật khẩu / token (hiển thị rõ; được mã hóa DPAPI khi lưu vào file). Kiểu đăng nhập lấy token: mật khẩu tài khoản API" />
+                  <TextBox x:Name="SSecurityCode" PlaceholderText="Mã bảo vệ (securityCode), nếu API đăng nhập lấy token yêu cầu" />
+                  <TextBox x:Name="SHeaderName" PlaceholderText="Tên header (kiểu API key), ví dụ X-Api-Key" />
+                </StackPanel></ScrollViewer>
+              </TabItem>
+              <TabItem Header="Headers">
+                <ScrollViewer><c:KeyValueEditor x:Name="SHeaders" Margin="6" /></ScrollViewer>
+              </TabItem>
+              <TabItem Header="Body">
+                <ScrollViewer><StackPanel Spacing="8" Margin="8">
+                  <ComboBox x:Name="SBody" SelectedIndex="0" Width="280" SelectionChanged="Body_OnSelectionChanged">
+                    <ComboBoxItem Content="Form (x-www-form-urlencoded)" /><ComboBoxItem Content="JSON" /><ComboBoxItem Content="Gắn vào URL (query)" />
+                  </ComboBox>
+                  <c:KeyValueEditor x:Name="SForm" />
+                  <TextBox x:Name="SRawBody" Height="200" AcceptsReturn="True" FontFamily="Consolas,Courier New" IsVisible="False" PlaceholderText="Nội dung JSON thô; để trống sẽ dùng bảng khóa/giá trị" />
+                </StackPanel></ScrollViewer>
+              </TabItem>
+              <TabItem Header="Phân trang">
+                <ScrollViewer><StackPanel Spacing="8" Margin="8">
+                  <CheckBox x:Name="PEnabled" Content="API trả theo trang — tự gọi nhiều trang cho đến khi đủ bản ghi" />
+                  <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                    <AutoCompleteBox x:Name="PPage" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Tham số số trang (vd pagenumber)" />
+                    <AutoCompleteBox x:Name="PSize" Grid.Column="1" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Tham số kích thước trang" />
+                    <NumericUpDown x:Name="PSizeValue" Grid.Column="2" Minimum="1" Maximum="100000" Value="100" FormatString="0" />
+                    <TextBox x:Name="PTotal" Grid.Column="3" PlaceholderText="Trường tổng số bản ghi (vd total)" />
+                  </Grid>
+                  <StackPanel Orientation="Horizontal" Spacing="8"><TextBlock Text="Trang bắt đầu:" VerticalAlignment="Center" /><NumericUpDown x:Name="PStart" Minimum="0" Maximum="1000" Value="1" FormatString="0" Width="110" /><TextBlock Text="Số trang tối đa:" VerticalAlignment="Center" /><NumericUpDown x:Name="PMax" Minimum="1" Maximum="5000" Value="200" FormatString="0" Width="130" /><TextBlock Text="Chỉ lấy tối đa (bản ghi, 0 = tất cả):" VerticalAlignment="Center" /><NumericUpDown x:Name="PLimit" Minimum="0" Maximum="1000000" Value="0" FormatString="0" Width="140" /></StackPanel>
+                  <TextBlock Classes="hint" Text="Ô 'Chỉ lấy tối đa' dùng để thử với ít dữ liệu: chỉ lấy N bản ghi đầu, không báo lỗi thiếu. Khi bị cắt, tác vụ chỉ lưu, không trình/gửi (trừ khi bật cho phép khớp một phần). Đặt về 0 khi chạy thật." />
+                  <TextBlock Classes="hint" Text="Nên tăng kích thước trang (nếu API cho phép) để giảm số lần gọi. Nếu vẫn chưa đủ bản ghi khi chạm số trang tối đa, tác vụ dừng và báo lỗi thay vì ghi số liệu thiếu." />
+                </StackPanel></ScrollViewer>
+              </TabItem>
+              <TabItem Header="Tổng hợp">
+                <ScrollViewer><StackPanel Spacing="8" Margin="8">
+                  <CheckBox x:Name="AEnabled" Content="API trả bản ghi chi tiết — gom nhóm rồi đếm/cộng thành số liệu theo đơn vị" />
+                  <AutoCompleteBox x:Name="AGroup" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Trường nhóm (mỗi giá trị = một dòng báo cáo), vd donvithuchien" />
+                  <TextBlock Classes="hint" Text="Mỗi chỉ số là một cột số liệu sau khi gom nhóm, và xuất hiện ở tab Ánh xạ như một trường API. Điều kiện: trường = giá trị | != | ~ (chứa) | &gt; &lt; &gt;= &lt;= (số hoặc ngày dd/MM/yyyy) | trường empty | trường !empty; nhiều điều kiện cách nhau bằng dấu ;" />
+                  <c:MeasureEditor x:Name="AMeasures" />
+                </StackPanel></ScrollViewer>
+              </TabItem>
+              <TabItem Header="Kỳ báo cáo">
+                <ScrollViewer><c:PeriodBindingEditor x:Name="SPeriod" Margin="8" /></ScrollViewer>
+              </TabItem>
+            </TabControl>
+            <GridSplitter Grid.Row="3" Height="6" Background="#E0E0E6" HorizontalAlignment="Stretch" ResizeDirection="Rows" />
+            <TextBox x:Name="Response" Grid.Row="4" MinHeight="100" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas,Courier New" PlaceholderText="Bấm 'Gửi thử' để xem dữ liệu API trả về" />
+          </Grid>
+        </TabItem>
+
+        <TabItem Header="Ánh xạ">
+          <ScrollViewer>
+            <StackPanel Spacing="10" Margin="10">
+              <Border Classes="card"><StackPanel Spacing="8">
+                <TextBlock Classes="h" Text="Đọc dữ liệu từ API" />
+                <TextBlock Classes="hint" Text="Trường dữ liệu: tên trường JSON chứa danh sách bản ghi (vd data, hoặc data.items). Chỉ cần gõ tên trường, không cần gọi API; để trống = tự dò mảng nhiều bản ghi nhất." />
+              <Grid ColumnDefinitions="*,Auto,130" ColumnSpacing="8">
+                <TextBox x:Name="SArrayPath" PlaceholderText="Trường dữ liệu (vd data)" />
+                <TextBlock Grid.Column="1" Text="Timeout (giây)" VerticalAlignment="Center" />
+                <NumericUpDown x:Name="STimeout" Grid.Column="2" Minimum="5" Maximum="600" Value="60" FormatString="0" />
+              </Grid>
+              <TextBox x:Name="SFilter" PlaceholderText="Điều kiện lọc bản ghi (vd tinhtrang = 2 | 4; donvithuchien ~ Sở Y tế) — trống = lấy tất cả" />
+              <TextBlock Classes="hint" Text="Cú pháp: trường = giá trị | != | ~ (chứa) | &gt; &lt; &gt;= &lt;= | trường empty | trường !empty. Nhiều điều kiện cách nhau bằng dấu ; và phải thỏa TẤT CẢ (và). Muốn &quot;hoặc&quot; trên cùng một trường, dùng | trong giá trị: tinhtrang = 2 | 4. So sánh trên giá trị gốc của API (trước khi quy đổi mã thành chữ), ví dụ tinhtrang = 1." />
+              </StackPanel></Border>
+              <Border Classes="card"><StackPanel Spacing="8">
+                <TextBlock Classes="h" Text="Ánh xạ trường API → cột báo cáo" />
+                <CheckBox x:Name="MAuto" Content="Tự khớp các trường API còn lại theo tên cột" IsChecked="True" />
+                <TextBlock Classes="hint" Text="Ô Trường API: tên trường (noidung) • ghép nhiều trường {sokyhieu} - {trichyeu} • lấy khóa con ketquathuchien#ykien • chia nội dung dài thành nhiều cột noidung[1:1000] → cột 1, noidung[2:1000] → cột 2 (ngắt ở dấu cách/dấu câu, không cắt đôi chữ) • cụm tùy chọn [[ ... ]]: tự bỏ cả cụm nếu có {trường} bên trong trống, vd Đã hoàn thành [[(VB số {ketquathuchien#vanbantraloi_sokyhieu})]] • quy đổi mã→chữ trong mẫu {ketquathuchien#trangthai|0=Chưa hoàn thành;1=Đã hoàn thành}." />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Content="Tải cột báo cáo (đăng nhập IOC)" Click="LoadColumns_OnClick" />
+                  <TextBlock x:Name="MapStatus" Classes="hint" VerticalAlignment="Center" Text="Trường API lấy từ lần 'Gửi thử' gần nhất; cột lấy từ báo cáo đích." />
+                </StackPanel>
+              </StackPanel></Border>
+              <Border Classes="card"><StackPanel Spacing="6">
+                <TextBlock Classes="h" Text="Ánh xạ cột (trường API → cột báo cáo)" />
+                <TextBlock Classes="hint" Text="Cột mặc định (STT, Mã chỉ tiêu, Tên chỉ tiêu, Đơn vị tính) CHỈ thay đổi được ở các chỉ tiêu con thuộc chỉ tiêu cha cho phép thêm dòng; chỉ tiêu thường không bị đổi. Nếu chưa chọn cột khóa ở khung dưới thì Mã/Tên chỉ tiêu dùng để khớp dòng." />
+                <c:MappingEditor x:Name="Mapping" />
+              </StackPanel></Border>
+              <Border Classes="card"><StackPanel Spacing="6">
+                <TextBlock Classes="h" Text="Phương án 1 — Ánh xạ vào chỉ tiêu có sẵn (dòng)" />
+                <CheckBox x:Name="MRowEnabled" IsChecked="True" Content="Dùng phương án này: điền số liệu vào các chỉ tiêu có sẵn trong báo cáo (không thêm chỉ tiêu con). Không chọn cùng lúc với phương án 2." />
+                <TextBlock Classes="hint" Text="Chọn cột khóa của API và khóa đó khớp với Mã hay Tên chỉ tiêu của báo cáo; số liệu sẽ được điền chính xác vào dòng có khóa trùng khớp (không đoán gần đúng)." />
+                <Grid ColumnDefinitions="*,Auto,220" ColumnSpacing="8">
+                  <AutoCompleteBox x:Name="MKey" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Cột khóa của API (vd donvithuchienhide)" />
+                  <TextBlock Grid.Column="1" Text="khớp với" VerticalAlignment="Center" />
+                  <ComboBox x:Name="MKeyBy" Grid.Column="2" HorizontalAlignment="Stretch" SelectedIndex="0"><ComboBoxItem Content="Mã chỉ tiêu" /><ComboBoxItem Content="Tên chỉ tiêu" /></ComboBox>
+                </Grid>
+                <TextBlock Classes="hint" Text="Bảng dưới (tùy chọn): ánh xạ riêng từng giá trị khóa tới một chỉ tiêu cụ thể khi mã/tên không trùng; được ưu tiên hơn khớp theo khóa." />
+                <c:RowMapEditor x:Name="RowMaps" />
+              </StackPanel></Border>
+              <Border Classes="card"><StackPanel Spacing="8">
+                <TextBlock Classes="h" Text="Phương án 2 — Chỉ tiêu động (mọi dòng API là chỉ tiêu con của một chỉ tiêu cha)" />
+                <CheckBox x:Name="DEnabled" Content="Dùng phương án này: chọn chỉ tiêu cha có sẵn trong báo cáo; mọi dòng lấy được từ API được điền như chỉ tiêu con của chỉ tiêu cha đó (tự thêm nếu chưa có). Không chọn cùng lúc với phương án 1." />
+                <TextBlock Classes="hint" Text="Chỉ thêm dưới chỉ tiêu cha có cho phép thêm dòng (như nút + trong VSR). Chạy lặp lại không sinh trùng vì khớp theo tên; không bao giờ xóa chỉ tiêu." />
+                <Grid ColumnDefinitions="*,*,150" ColumnSpacing="8">
+                  <AutoCompleteBox x:Name="DParent" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Chọn chỉ tiêu cha (bấm Tải cột báo cáo để có danh sách)" />
+                  <AutoCompleteBox x:Name="DNameField" Grid.Column="1" MinimumPrefixLength="0" FilterMode="Contains" PlaceholderText="Trường API làm tên chỉ tiêu mới (trống = trường khớp dòng)" />
+                  <NumericUpDown x:Name="DMax" Grid.Column="2" Minimum="0" Maximum="100000" Value="50" FormatString="0" />
+                </Grid>
+                <TextBlock Classes="hint" Text="Ô bên phải: tối đa số chỉ tiêu được thêm mỗi lần chạy (vượt thì dừng, không ghi gì). Đặt 0 = không giới hạn." />
+              </StackPanel></Border>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="Lịch chạy">
+          <Border Classes="card" Margin="10" VerticalAlignment="Top"><StackPanel Spacing="10">
+            <TextBlock Classes="h" Text="Lịch chạy" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <ComboBox x:Name="CKind" SelectedIndex="0" Width="200"><ComboBoxItem Content="Thủ công" /><ComboBoxItem Content="Hằng ngày" /><ComboBoxItem Content="Hằng tuần" /><ComboBoxItem Content="Hằng tháng" /></ComboBox>
+              <AutoCompleteBox x:Name="CDay" Width="170" MinimumPrefixLength="0" FilterMode="None" PlaceholderText="Ngày chạy" />
+              <StackPanel x:Name="CTimePanel" Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="lúc" VerticalAlignment="Center" />
+                <TextBox x:Name="CDaily" Text="07:00" Width="90" PlaceholderText="HH:mm" />
+              </StackPanel>
+            </StackPanel>
+            <TextBlock Classes="hint" TextWrapping="Wrap" Text="Ô ngày: chọn trong danh sách hoặc gõ {period_end}, {period_end}-5, {period_start}+2. Hằng tháng: {period_end} = ngày cuối tháng; hằng tuần: {period_end} = chủ nhật. Máy tắt đúng giờ hẹn thì chạy bù khi mở lại." />
+            <TextBlock Classes="hint" Text="Chạy nền không cần mở app: lập lịch Windows Task Scheduler chạy  VSRAuto.exe --run-due  (ví dụ mỗi 15 phút)." />
+            <TextBlock Classes="h" Text="Ngày trình/gửi báo cáo" />
+            <TextBox x:Name="CSendDate" Width="200" HorizontalAlignment="Left" PlaceholderText="{}{period_end}-5" />
+            <TextBlock Classes="hint" TextWrapping="Wrap" Text="Trước ngày này chỉ lưu số liệu; từ ngày này thì lưu rồi trình/gửi theo 'Hành động' ở tab Chung. Ví dụ {period_end}-5 = trước ngày cuối kỳ 5 ngày. Để trống = trình/gửi ngay. Tác vụ phải được chạy vào ngày đó (hoặc sau đó) mới gửi." />
+          </StackPanel></Border>
+        </TabItem>
+    </TabControl>
+    <Button Classes="primary" Content="Lưu cấu hình" Click="SaveTask_OnClick" ToolTip.Tip="Lưu cấu hình của tất cả các tab"
+            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,10,0" />
+    </Panel>
+  </Grid>
+</Window>

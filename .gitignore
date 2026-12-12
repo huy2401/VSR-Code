@@ -1,0 +1,46 @@
+# ===== Bí mật / dữ liệu phiên: KHÔNG đưa lên git =====
+Account.json
+config.json
+saved_account.json
+tasks.json
+token-cache.json
+Pass/
+*.har
+doc_file_har.html
+payload.json
+payloads_restservice.json
+restservice_payloads*.json
+magic.txt
+.claude/settings.local.json
+
+# ===== File sinh ra khi build / công cụ =====
+bin/
+obj/
+.vs/
+buildcheck-*/
+.task-checks/
+__pycache__/
+~$*
+*.user
+
+# ===== Tài liệu, bản sao lưu, file nén (không phải mã nguồn) =====
+*.docx
+*.xlsx
+*.xls
+*.rar
+*.zip
+Backup/
+Backup_Origin/
+Report/
+Báo cáo/
+BCSTU-MTTQ-HĐND/
+Save Data to DB/
+Thiết kế báo cáo số liệu/
+VSR tool/baocao.hatinh.gov.vn/
+ioc-*-inspection.*
+Báo cáo thuyết minh.html
+.vscode/
+UBHT_API_*.txt
+
+VSR/VSR2/
+VSR/VSR2.slnx

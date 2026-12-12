@@ -1,0 +1,156 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VSR.ViewModels"
+             xmlns:svc="using:VSR.Services"
+             x:Class="VSR.Views.ReportAssignmentPanel"
+             x:DataType="vm:ReportAssignmentViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.label"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#334155"/><Setter Property="FontSize" Value="12"/></Style>
+        <Style Selector="TextBlock.hint"><Setter Property="Foreground" Value="#64748B"/><Setter Property="FontSize" Value="11"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+        <Style Selector="Border.card"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#E2E8F0"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="14"/></Style>
+        <Style Selector="Button"><Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="12 6"/></Style>
+        <Style Selector="Button.primary"><Setter Property="Background" Value="#2563EB"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+        <Style Selector="Button.danger"><Setter Property="Background" Value="#DC2626"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="*,Auto,170" ColumnDefinitions="420,*" Margin="12" RowSpacing="10" ColumnSpacing="12">
+        <!-- Thông số -->
+        <Border Classes="card" Grid.Row="0" Grid.Column="0">
+            <ScrollViewer>
+                <StackPanel Spacing="6" IsEnabled="{Binding IsIdle}" Margin="0 0 12 0">
+                    <TextBlock Classes="label" Text="Đơn vị giao"/>
+                    <TextBox Text="{Binding AssignOrgText}" IsReadOnly="True" Background="#F1F5F9"/>
+
+                    <TextBlock Classes="label" Text="Nhóm báo cáo" Margin="0 6 0 0"/>
+                    <ComboBox ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" HorizontalAlignment="Stretch"/>
+
+                    <TextBlock Classes="label" Text="Biểu mẫu"/>
+                    <TextBox Text="{Binding FormSearch}" PlaceholderText="🔍 Lọc biểu mẫu theo mã hoặc tên..."/>
+                    <ComboBox ItemsSource="{Binding FilteredForms}" SelectedItem="{Binding SelectedForm}" HorizontalAlignment="Stretch"
+                              PlaceholderText="-- Chọn biểu mẫu --" MaxDropDownHeight="420">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="svc:AssignmentForm">
+                                <TextBlock Text="{Binding DisplayText}" TextWrapping="Wrap" MaxWidth="380"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <Grid ColumnDefinitions="*,120" ColumnSpacing="8" Margin="0 6 0 0">
+                        <StackPanel Spacing="4">
+                            <TextBlock Classes="label" Text="Kiểu kỳ"/>
+                            <TextBlock Text="{Binding KindText}" TextWrapping="Wrap" Foreground="#1E3A8A" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4" IsVisible="{Binding IsYearKind}">
+                            <TextBlock Classes="label" Text="Mã kỳ (PERIOD_ID)"/>
+                            <TextBox Text="{Binding PeriodId}"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Classes="hint" Text="{Binding PeriodConfigText}"/>
+
+                    <!-- Kỳ ngày -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsDayKind}">
+                        <StackPanel Spacing="4">
+                            <TextBlock Classes="label" Text="Từ ngày"/>
+                            <CalendarDatePicker SelectedDate="{Binding DateFrom}" SelectedDateFormat="Custom" CustomDateFormatString="dd/MM/yyyy" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <TextBlock Classes="label" Text="Đến ngày"/>
+                            <CalendarDatePicker SelectedDate="{Binding DateTo}" SelectedDateFormat="Custom" CustomDateFormatString="dd/MM/yyyy" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Kỳ theo năm (tuần/tháng/quý/6 tháng/9 tháng/năm) -->
+                    <Grid ColumnDefinitions="Auto,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="6" IsVisible="{Binding IsYearKind}">
+                        <TextBlock Grid.Column="1" Classes="label" Text="Năm"/>
+                        <TextBlock Grid.Column="2" Classes="label" Text="{Binding IndexLabel}" IsVisible="{Binding IsIndexedKind}" TextWrapping="Wrap"/>
+                        <TextBlock Grid.Row="1" Text="Từ" VerticalAlignment="Center" Width="30"/>
+                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding FromYear}" Minimum="2018" Maximum="2100" Increment="1" FormatString="0"/>
+                        <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding FromIndex}" Minimum="1" Maximum="{Binding IndexMaximum}" Increment="1" FormatString="0" IsVisible="{Binding IsIndexedKind}"/>
+                        <TextBlock Grid.Row="2" Text="Đến" VerticalAlignment="Center"/>
+                        <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding ToYear}" Minimum="2018" Maximum="2100" Increment="1" FormatString="0"/>
+                        <NumericUpDown Grid.Row="2" Grid.Column="2" Value="{Binding ToIndex}" Minimum="1" Maximum="{Binding IndexMaximum}" Increment="1" FormatString="0" IsVisible="{Binding IsIndexedKind}"/>
+                    </Grid>
+                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8" IsVisible="{Binding SelectedForm, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <TextBlock Text="{Binding PreviewText}" TextWrapping="Wrap" FontSize="12" Foreground="#0F172A"/>
+                    </Border>
+
+                    <StackPanel Spacing="6" IsVisible="{Binding IsAssign}" Margin="0 6 0 0">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="label" Text="Thời gian mở"/>
+                                <TextBox Text="{Binding OpenAtText}" PlaceholderText="dd/MM/yyyy HH:mm:ss"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Classes="label" Text="Thời gian đóng"/>
+                                <TextBox Text="{Binding CloseAtText}" PlaceholderText="dd/MM/yyyy HH:mm:ss"/>
+                            </StackPanel>
+                        </Grid>
+                        <CheckBox IsChecked="{Binding IsAuto}" Content="Tự động giao kỳ sau"/>
+                        <CheckBox IsChecked="{Binding SendNotification}" Content="Bật thông báo (SMS/Email)"/>
+                    </StackPanel>
+                    <TextBlock Classes="hint" IsVisible="{Binding IsRevoke}" Margin="0 6 0 0"
+                               Text="Thu hồi xóa bản giao của các kỳ đã chọn ở những đơn vị được tích, kèm số liệu đã nhập của kỳ đó. Chỉ thu hồi được báo cáo do đơn vị mình giao."/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Đơn vị nhận -->
+        <Border Classes="card" Grid.Row="0" Grid.Column="1">
+            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Classes="label" FontSize="13" Text="{Binding RecipientTitle}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding SelectionSummary}" Foreground="#2563EB" FontWeight="SemiBold"/>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" IsEnabled="{Binding IsIdle}">
+                    <TextBox Text="{Binding RecipientSearch}" PlaceholderText="🔍 Tìm đơn vị..."/>
+                    <Button Grid.Column="1" Content="Chọn tất cả" Click="OnSelectAllClick"/>
+                    <Button Grid.Column="2" Content="Bỏ chọn tất cả" Click="OnDeselectAllClick"/>
+                </Grid>
+                <Panel Grid.Row="2">
+                    <ListBox ItemsSource="{Binding FilteredRecipients}" IsEnabled="{Binding IsIdle}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AssignmentRecipientRow">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                                    <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding DisplayText}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                    <Border Grid.Column="2" Background="#DCFCE7" CornerRadius="10" Padding="8 2" VerticalAlignment="Center"
+                                            IsVisible="{Binding Org.IsSent}">
+                                        <TextBlock Text="{Binding SentText}" FontSize="10" Foreground="#166534" FontWeight="SemiBold"/>
+                                    </Border>
+                                    <ComboBox Grid.Column="3" Width="160" ItemsSource="{Binding ReportTypeOptions}" SelectedItem="{Binding ReportType}"
+                                              IsVisible="{Binding $parent[UserControl].((vm:ReportAssignmentViewModel)DataContext).IsAssign}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="Chọn biểu mẫu để tải danh sách đơn vị nhận." Classes="hint" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsVisible="{Binding SelectedForm, Converter={x:Static ObjectConverters.IsNull}}"/>
+                    <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" IsVisible="{Binding IsLoading}"/>
+                </Panel>
+            </Grid>
+        </Border>
+
+        <!-- Trạng thái (nút Giao/Thu hồi nằm trên thanh tiêu đề) -->
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding StatusText}" TextWrapping="Wrap" Foreground="#334155"/>
+
+        <!-- Nhật ký -->
+        <Border Classes="card" Grid.Row="2" Grid.ColumnSpan="2" Padding="8" Background="#0F172A" BorderBrush="#1E293B">
+            <Grid RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="📋 Nhật ký hoạt động" Foreground="#CBD5E1" FontWeight="SemiBold" FontSize="12"/>
+                    <Button Grid.Column="1" Content="Xóa nhật ký" Click="OnClearLogClick" Padding="8 2" FontSize="11" Background="#1E293B" Foreground="#CBD5E1"/>
+                </Grid>
+                <ListBox Grid.Row="1" Name="LogList" ItemsSource="{Binding Logs}" Background="Transparent" Margin="0 4 0 0">
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem"><Setter Property="Padding" Value="2 0"/><Setter Property="MinHeight" Value="0"/></Style>
+                    </ListBox.Styles>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <SelectableTextBlock Text="{Binding}" Foreground="#E2E8F0" FontFamily="Consolas,monospace" FontSize="12" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="using:VSR.Services"
+             x:Class="VSR.Views.ReportStatisticsView"
+             Background="#F8FAFC">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0 0 0 1" Padding="16 12">
+            <StackPanel Spacing="2">
+                <TextBlock Text="Thống kê tình hình thực hiện" FontSize="16" FontWeight="Bold" Foreground="#1E293B"/>
+                <TextBlock Name="TxtSubtitle" FontSize="11" Foreground="#64748B"
+                           Text="Tình hình thực hiện chế độ báo cáo định kỳ — đơn vị hiện tại và các đơn vị con trực tiếp"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0 0 0 1" Padding="16 10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Từ ngày" VerticalAlignment="Center" Foreground="#334155"/>
+                <CalendarDatePicker Name="DpFrom" SelectedDateFormat="Custom" CustomDateFormatString="dd/MM/yyyy" Width="150"/>
+                <TextBlock Text="Đến ngày" VerticalAlignment="Center" Foreground="#334155"/>
+                <CalendarDatePicker Name="DpTo" SelectedDateFormat="Custom" CustomDateFormatString="dd/MM/yyyy" Width="150"/>
+                <Button Name="BtnLoad" Content="📊 Thống kê" Click="OnLoadClick" Background="#2563EB" Foreground="White" FontWeight="SemiBold" CornerRadius="6" MinHeight="32"/>
+                <TextBlock Name="TxtStatus" VerticalAlignment="Center" Foreground="#64748B" FontSize="12"/>
+            </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <DataGrid Name="StatsGrid" x:DataType="svc:ReportStatisticsRow" AutoGenerateColumns="False" IsReadOnly="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" CanUserSortColumns="False"
+                  GridLinesVisibility="All" BorderBrush="#E2E8F0" BorderThickness="0" Margin="8">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="STT" Binding="{Binding Stt}" Width="50"/>
+                <DataGridTextColumn Header="Đơn vị" Binding="{Binding OrgName}" Width="260"/>
+                <DataGridTextColumn Header="Đơn vị cấp trên" Binding="{Binding ParentName}" Width="220"/>
+                <DataGridTextColumn Header="Tổng số báo cáo được giao" Binding="{Binding Total}" Width="110"/>
+                <DataGridTextColumn Header="Đúng hạn: Tổng số" Binding="{Binding OnTimeTotal}" Width="100"/>
+                <DataGridTextColumn Header="Đúng hạn: Đầy đủ" Binding="{Binding OnTimeFull}" Width="100"/>
+                <DataGridTextColumn Header="Đúng hạn: Chưa đầy đủ" Binding="{Binding OnTimeNotFull}" Width="110"/>
+                <DataGridTextColumn Header="Tỷ lệ đúng hạn (%)" Binding="{Binding OnTimeRate}" Width="100"/>
+                <DataGridTextColumn Header="Tỷ lệ đúng hạn đầy đủ (%)" Binding="{Binding OnTimeFullRate}" Width="120"/>
+                <DataGridTextColumn Header="Tỷ lệ đúng hạn chưa đầy đủ (%)" Binding="{Binding OnTimeNotFullRate}" Width="130"/>
+                <DataGridTextColumn Header="Quá hạn: Tổng số" Binding="{Binding OverdueTotal}" Width="100"/>
+                <DataGridTextColumn Header="Tỷ lệ quá hạn" Binding="{Binding OverdueRate}" Width="100"/>
+                <DataGridTextColumn Header="Quá hạn đã hoàn thành" Binding="{Binding OverdueDone}" Width="120"/>
+                <DataGridTextColumn Header="Quá hạn chưa hoàn thành" Binding="{Binding OverdueNotDone}" Width="130"/>
+                <DataGridTextColumn Header="Chưa đến hạn" Binding="{Binding NotDue}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
