@@ -1,0 +1,4032 @@
+@font-face {
+  font-family: 'infogram';
+  src:  url('../fonts/infogram.eot?vhdhp7');
+  src:  url('../fonts/infogram.eot?vhdhp7#iefix') format('embedded-opentype'),
+  url('../fonts/infogram.ttf?vhdhp7') format('truetype'),
+  url('../fonts/infogram.woff?vhdhp7') format('woff'),
+  url('../fonts/infogram.svg?vhdhp7#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="infogram-"], [class*=" infogram-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'infogram' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.infogram-gidac-dashoardcddh:before {
+  content: "\e900";
+}
+.infogram-gidac-gsht:before {
+  content: "\e901";
+}
+.infogram-gidac-khodlmo:before {
+  content: "\e902";
+}
+.infogram-gidac-khodlnd:before {
+  content: "\e903";
+}
+.infogram-gidac-ptdb:before {
+  content: "\e904";
+}
+.infogram-gidac-qtht:before {
+  content: "\e905";
+}
+.infogram-gidac-sitemap:before {
+  content: "\e906";
+}
+.infogram-gidac-ttdl:before {
+  content: "\e907";
+}
+.infogram-gidac-tttt:before {
+  content: "\e908";
+}
+.infogram-gidac-tuongtactt:before {
+  content: "\e909";
+}
+.infogram-edu-1:before {
+  content: "\e90a";
+}
+.infogram-edu-2:before {
+  content: "\e90b";
+}
+.infogram-edu-3:before {
+  content: "\e90c";
+}
+.infogram-edu-4:before {
+  content: "\e90d";
+}
+.infogram-edu-5:before {
+  content: "\e90e";
+}
+.infogram-edu-6:before {
+  content: "\e90f";
+}
+.infogram-edu-7:before {
+  content: "\e910";
+}
+.infogram-edu-8:before {
+  content: "\e911";
+}
+.infogram-sxcn-3:before {
+  content: "\e912";
+}
+.infogram-daukhi:before {
+  content: "\e913";
+}
+.infogram-dienluc:before {
+  content: "\e914";
+}
+.infogram-spcn:before {
+  content: "\e915";
+}
+.infogram-airplane:before {
+  content: "\e916";
+}
+.infogram-airplane2:before {
+  content: "\e917";
+}
+.infogram-an-toan-giao-thong:before {
+  content: "\e918";
+}
+.infogram-arrow-collapse:before {
+  content: "\e919";
+}
+.infogram-atgt-beer:before {
+  content: "\e91a";
+}
+.infogram-atgt-bike:before {
+  content: "\e91b";
+}
+.infogram-atgt-cam-oto:before {
+  content: "\e91c";
+}
+.infogram-atgt-cam:before {
+  content: "\e91d";
+}
+.infogram-atgt-can:before {
+  content: "\e91e";
+}
+.infogram-atgt-car:before {
+  content: "\e91f";
+}
+.infogram-atgt-cau:before {
+  content: "\e920";
+}
+.infogram-atgt-chat-kich-thich:before {
+  content: "\e921";
+}
+.infogram-atgt-chuyenlan:before {
+  content: "\e922";
+}
+.infogram-atgt-cont:before {
+  content: "\e923";
+}
+.infogram-atgt-cuu-thuong:before {
+  content: "\e924";
+}
+.infogram-atgt-duong-tron:before {
+  content: "\e925";
+}
+.infogram-atgt-luat-gt:before {
+  content: "\e926";
+}
+.infogram-atgt-nguoi:before {
+  content: "\e927";
+}
+.infogram-atgt-oto:before {
+  content: "\e928";
+}
+.infogram-atgt-tai-xe:before {
+  content: "\e929";
+}
+.infogram-atgt-tainan:before {
+  content: "\e92a";
+}
+.infogram-atgt-the:before {
+  content: "\e92b";
+}
+.infogram-atgt-tocdo:before {
+  content: "\e92c";
+}
+.infogram-atgt-trafficlight:before {
+  content: "\e92d";
+}
+.infogram-atgt-tt:before {
+  content: "\e92e";
+}
+.infogram-atgt-van-chuyen:before {
+  content: "\e92f";
+}
+.infogram-bank:before {
+  content: "\e930";
+}
+.infogram-bao:before {
+  content: "\e931";
+}
+.infogram-beach:before {
+  content: "\e932";
+}
+.infogram-book:before {
+  content: "\e933";
+}
+.infogram-build:before {
+  content: "\e934";
+}
+.infogram-building:before {
+  content: "\e935";
+}
+.infogram-building1:before {
+  content: "\e936";
+}
+.infogram-bus:before {
+  content: "\e937";
+}
+.infogram-business-contact-86:before {
+  content: "\e938";
+}
+.infogram-business-contact-88:before {
+  content: "\e939";
+}
+.infogram-cchc-2:before {
+  content: "\e93a";
+}
+.infogram-cchc-computer:before {
+  content: "\e93b";
+}
+.infogram-cchc-computer2:before {
+  content: "\e93c";
+}
+.infogram-chart-growth:before {
+  content: "\e93d";
+}
+.infogram-chart-money:before {
+  content: "\e93e";
+}
+.infogram-chart-oil:before {
+  content: "\e93f";
+}
+.infogram-chart-user:before {
+  content: "\e940";
+}
+.infogram-chart1:before {
+  content: "\e941";
+}
+.infogram-chart2:before {
+  content: "\e942";
+}
+.infogram-chart3:before {
+  content: "\e943";
+}
+.infogram-chayrung:before {
+  content: "\e944";
+}
+.infogram-chess:before {
+  content: "\e945";
+}
+.infogram-chip:before {
+  content: "\e946";
+}
+.infogram-cho-ben-thanh:before {
+  content: "\e947";
+}
+.infogram-chua-mot-cot:before {
+  content: "\e948";
+}
+.infogram-church:before {
+  content: "\e949";
+}
+.infogram-city:before {
+  content: "\e94a";
+}
+.infogram-cloud:before {
+  content: "\e94b";
+}
+.infogram-co-cau-kinh-te:before {
+  content: "\e94c";
+}
+.infogram-connected:before {
+  content: "\e94d";
+}
+.infogram-construct:before {
+  content: "\e94e";
+}
+.infogram-covid-1:before {
+  content: "\e94f";
+}
+.infogram-covid-2:before {
+  content: "\e950";
+}
+.infogram-covid-3:before {
+  content: "\e951";
+}
+.infogram-covid-4:before {
+  content: "\e952";
+}
+.infogram-covid-5:before {
+  content: "\e953";
+}
+.infogram-covid-6:before {
+  content: "\e954";
+}
+.infogram-covid-7:before {
+  content: "\e955";
+}
+.infogram-covid-8:before {
+  content: "\e956";
+}
+.infogram-covid-9:before {
+  content: "\e957";
+}
+.infogram-crane:before {
+  content: "\e958";
+}
+.infogram-csqt-01:before {
+  content: "\e959";
+}
+.infogram-csqt-02:before {
+  content: "\e95a";
+}
+.infogram-csqt-03:before {
+  content: "\e95b";
+}
+.infogram-csqt-04:before {
+  content: "\e95c";
+}
+.infogram-csqt-05:before {
+  content: "\e95d";
+}
+.infogram-csqt-06:before {
+  content: "\e95e";
+}
+.infogram-csqt-07:before {
+  content: "\e95f";
+}
+.infogram-csqt-08:before {
+  content: "\e960";
+}
+.infogram-csqt-09:before {
+  content: "\e961";
+}
+.infogram-csqt-10:before {
+  content: "\e962";
+}
+.infogram-csqt-11:before {
+  content: "\e963";
+}
+.infogram-csqt-12:before {
+  content: "\e964";
+}
+.infogram-cuunan:before {
+  content: "\e965";
+}
+.infogram-cuuthuong:before {
+  content: "\e966";
+}
+.infogram-db-money:before {
+  content: "\e967";
+}
+.infogram-doctors:before {
+  content: "\e968";
+}
+.infogram-du-lich:before {
+  content: "\e969";
+}
+.infogram-dvcqg-01:before {
+  content: "\e96a";
+}
+.infogram-dvcqg-02:before {
+  content: "\e96b";
+}
+.infogram-dvcqg-03:before {
+  content: "\e96c";
+}
+.infogram-dvcqg-04:before {
+  content: "\e96d";
+}
+.infogram-dvcqg-05:before {
+  content: "\e96e";
+}
+.infogram-dvcqg-06:before {
+  content: "\e96f";
+}
+.infogram-dvcqg-07:before {
+  content: "\e970";
+}
+.infogram-dvcqg-08:before {
+  content: "\e971";
+}
+.infogram-dvcqg-09:before {
+  content: "\e972";
+}
+.infogram-dvcqg-10:before {
+  content: "\e973";
+}
+.infogram-dvcqg-11:before {
+  content: "\e974";
+}
+.infogram-dvcqg-12:before {
+  content: "\e975";
+}
+.infogram-dvcqg-13:before {
+  content: "\e976";
+}
+.infogram-dvcqg-14:before {
+  content: "\e977";
+}
+.infogram-dvcqg-15:before {
+  content: "\e978";
+}
+.infogram-en:before {
+  content: "\e979";
+}
+.infogram-events:before {
+  content: "\e97a";
+}
+.infogram-factory:before {
+  content: "\e97b";
+}
+.infogram-file-chart:before {
+  content: "\e97c";
+}
+.infogram-file-chart1:before {
+  content: "\e97d";
+}
+.infogram-file-chart2:before {
+  content: "\e97e";
+}
+.infogram-file-chart3:before {
+  content: "\e97f";
+}
+.infogram-filter-chart:before {
+  content: "\e980";
+}
+.infogram-financial-news:before {
+  content: "\e981";
+}
+.infogram-fire:before {
+  content: "\e982";
+}
+.infogram-flamingo:before {
+  content: "\e983";
+}
+.infogram-forest-fire:before {
+  content: "\e984";
+}
+.infogram-forest-fire1:before {
+  content: "\e985";
+}
+.infogram-gdp:before {
+  content: "\e986";
+}
+.infogram-giao-thong-vt:before {
+  content: "\e987";
+}
+.infogram-global-info:before {
+  content: "\e988";
+}
+.infogram-globe-air:before {
+  content: "\e989";
+}
+.infogram-globe-arrow:before {
+  content: "\e98a";
+}
+.infogram-globe-change:before {
+  content: "\e98b";
+}
+.infogram-globe-change2:before {
+  content: "\e98c";
+}
+.infogram-globe-chart-money:before {
+  content: "\e98d";
+}
+.infogram-globe-click:before {
+  content: "\e98e";
+}
+.infogram-globe-connect:before {
+  content: "\e98f";
+}
+.infogram-globe-growth:before {
+  content: "\e990";
+}
+.infogram-globe-money:before {
+  content: "\e991";
+}
+.infogram-globe-shield:before {
+  content: "\e992";
+}
+.infogram-gold-2:before {
+  content: "\e993";
+}
+.infogram-gold:before {
+  content: "\e994";
+}
+.infogram-gold2:before {
+  content: "\e995";
+}
+.infogram-gold3:before {
+  content: "\e996";
+}
+.infogram-hand-chart:before {
+  content: "\e997";
+}
+.infogram-hand-globe:before {
+  content: "\e998";
+}
+.infogram-hand-money:before {
+  content: "\e999";
+}
+.infogram-hand-touch:before {
+  content: "\e99a";
+}
+.infogram-health:before {
+  content: "\e99b";
+}
+.infogram-hnktqt-01:before {
+  content: "\e99c";
+}
+.infogram-hnktqt-02:before {
+  content: "\e99d";
+}
+.infogram-hnktqt-03:before {
+  content: "\e99e";
+}
+.infogram-hnktqt-04:before {
+  content: "\e99f";
+}
+.infogram-hnktqt-05:before {
+  content: "\e9a0";
+}
+.infogram-hnktqt-06:before {
+  content: "\e9a1";
+}
+.infogram-home1:before {
+  content: "\e9a2";
+}
+.infogram-house:before {
+  content: "\e9a3";
+}
+.infogram-kdl-01:before {
+  content: "\e9a4";
+}
+.infogram-kdl-02:before {
+  content: "\e9a5";
+}
+.infogram-kdl-03:before {
+  content: "\e9a6";
+}
+.infogram-kdl-04:before {
+  content: "\e9a7";
+}
+.infogram-kdl-05:before {
+  content: "\e9a8";
+}
+.infogram-kdl-06:before {
+  content: "\e9a9";
+}
+.infogram-kdl-07:before {
+  content: "\e9aa";
+}
+.infogram-kdl-08:before {
+  content: "\e9ab";
+}
+.infogram-kdl-09:before {
+  content: "\e9ac";
+}
+.infogram-kdl-10:before {
+  content: "\e9ad";
+}
+.infogram-kdl-11:before {
+  content: "\e9ae";
+}
+.infogram-kdl-12:before {
+  content: "\e9af";
+}
+.infogram-ksht-01:before {
+  content: "\e9b0";
+}
+.infogram-ksht-02:before {
+  content: "\e9b1";
+}
+.infogram-ksht-03:before {
+  content: "\e9b2";
+}
+.infogram-ksht-04:before {
+  content: "\e9b3";
+}
+.infogram-ksht-05:before {
+  content: "\e9b4";
+}
+.infogram-ksht-06:before {
+  content: "\e9b5";
+}
+.infogram-ksht-07:before {
+  content: "\e9b6";
+}
+.infogram-ktvung-2:before {
+  content: "\e9b7";
+}
+.infogram-ktvung-air:before {
+  content: "\e9b8";
+}
+.infogram-ktvung-money:before {
+  content: "\e9b9";
+}
+.infogram-ktxh-01:before {
+  content: "\e9ba";
+}
+.infogram-ktxh-02:before {
+  content: "\e9bb";
+}
+.infogram-ktxh-03:before {
+  content: "\e9bc";
+}
+.infogram-ktxh-04:before {
+  content: "\e9bd";
+}
+.infogram-ktxh-05:before {
+  content: "\e9be";
+}
+.infogram-ktxh-06:before {
+  content: "\e9bf";
+}
+.infogram-ktxh-07:before {
+  content: "\e9c0";
+}
+.infogram-landslip:before {
+  content: "\e9c1";
+}
+.infogram-light:before {
+  content: "\e9c2";
+}
+.infogram-llld-1:before {
+  content: "\e9c3";
+}
+.infogram-llld-01:before {
+  content: "\e9c4";
+}
+.infogram-llld-2:before {
+  content: "\e9c5";
+}
+.infogram-llld-02:before {
+  content: "\e9c6";
+}
+.infogram-llld-3:before {
+  content: "\e9c7";
+}
+.infogram-llld-03:before {
+  content: "\e9c8";
+}
+.infogram-llld-4:before {
+  content: "\e9c9";
+}
+.infogram-llld-04:before {
+  content: "\e9ca";
+}
+.infogram-llld-5:before {
+  content: "\e9cb";
+}
+.infogram-llld-05:before {
+  content: "\e9cc";
+}
+.infogram-llld-6:before {
+  content: "\e9cd";
+}
+.infogram-llld-06:before {
+  content: "\e9ce";
+}
+.infogram-llld-7:before {
+  content: "\e9cf";
+}
+.infogram-llld-07:before {
+  content: "\e9d0";
+}
+.infogram-llld-8:before {
+  content: "\e9d1";
+}
+.infogram-llld-08:before {
+  content: "\e9d2";
+}
+.infogram-llld-9:before {
+  content: "\e9d3";
+}
+.infogram-llld-09:before {
+  content: "\e9d4";
+}
+.infogram-llld-10:before {
+  content: "\e9d5";
+}
+.infogram-llld-11:before {
+  content: "\e9d6";
+}
+.infogram-llld-12:before {
+  content: "\e9d7";
+}
+.infogram-llld-13:before {
+  content: "\e9d8";
+}
+.infogram-llld-14:before {
+  content: "\e9d9";
+}
+.infogram-lut-bao:before {
+  content: "\e9da";
+}
+.infogram-map-money:before {
+  content: "\e9db";
+}
+.infogram-map-vi:before {
+  content: "\e9dc";
+}
+.infogram-mobile-chart:before {
+  content: "\e9dd";
+}
+.infogram-money-block2:before {
+  content: "\e9de";
+}
+.infogram-money-change:before {
+  content: "\e9df";
+}
+.infogram-money-connect:before {
+  content: "\e9e0";
+}
+.infogram-money:before {
+  content: "\e9e1";
+}
+.infogram-money1:before {
+  content: "\e9e2";
+}
+.infogram-money2:before {
+  content: "\e9e3";
+}
+.infogram-more-arrow:before {
+  content: "\e9e4";
+}
+.infogram-motobike:before {
+  content: "\e9e5";
+}
+.infogram-mtkd-01:before {
+  content: "\e9e6";
+}
+.infogram-mtkd-02:before {
+  content: "\e9e7";
+}
+.infogram-mtkd-013:before {
+  content: "\e9e8";
+}
+.infogram-news:before {
+  content: "\e9e9";
+}
+.infogram-nghiencuu:before {
+  content: "\e9ea";
+}
+.infogram-no-car:before {
+  content: "\e9eb";
+}
+.infogram-nsnn-1:before {
+  content: "\e9ec";
+}
+.infogram-nsnn-2:before {
+  content: "\e9ed";
+}
+.infogram-oil-money:before {
+  content: "\e9ee";
+}
+.infogram-oil:before {
+  content: "\e9ef";
+}
+.infogram-oil2:before {
+  content: "\e9f0";
+}
+.infogram-online:before {
+  content: "\e9f1";
+}
+.infogram-pagoda:before {
+  content: "\e9f2";
+}
+.infogram-pen-chart:before {
+  content: "\e9f3";
+}
+.infogram-people:before {
+  content: "\e9f4";
+}
+.infogram-people2:before {
+  content: "\e9f5";
+}
+.infogram-phat-trien-doanh-nghiep:before {
+  content: "\e9f6";
+}
+.infogram-plain:before {
+  content: "\e9f7";
+}
+.infogram-podium:before {
+  content: "\e9f8";
+}
+.infogram-police:before {
+  content: "\e9f9";
+}
+.infogram-power-pole:before {
+  content: "\e9fa";
+}
+.infogram-ptbv-01:before {
+  content: "\e9fb";
+}
+.infogram-ptbv-02:before {
+  content: "\e9fc";
+}
+.infogram-ptbv-03:before {
+  content: "\e9fd";
+}
+.infogram-ptbv-04:before {
+  content: "\e9fe";
+}
+.infogram-ptbv-05:before {
+  content: "\e9ff";
+}
+.infogram-ptbv-06:before {
+  content: "\ea00";
+}
+.infogram-ptbv-07:before {
+  content: "\ea01";
+}
+.infogram-ptbv-08:before {
+  content: "\ea02";
+}
+.infogram-ptbv-09:before {
+  content: "\ea03";
+}
+.infogram-ptbv-10:before {
+  content: "\ea04";
+}
+.infogram-ptbv-11:before {
+  content: "\ea05";
+}
+.infogram-ptbv-12:before {
+  content: "\ea06";
+}
+.infogram-ptbv-13:before {
+  content: "\ea07";
+}
+.infogram-ptbv-14:before {
+  content: "\ea08";
+}
+.infogram-ptbv-15:before {
+  content: "\ea09";
+}
+.infogram-ptbv-16:before {
+  content: "\ea0a";
+}
+.infogram-ptbv-17:before {
+  content: "\ea0b";
+}
+.infogram-quy-mo-kinh-te:before {
+  content: "\ea0c";
+}
+.infogram-rain:before {
+  content: "\ea0d";
+}
+.infogram-research-market:before {
+  content: "\ea0e";
+}
+.infogram-sangche:before {
+  content: "\ea0f";
+}
+.infogram-science:before {
+  content: "\ea10";
+}
+.infogram-science2:before {
+  content: "\ea11";
+}
+.infogram-screen-sitemap:before {
+  content: "\ea12";
+}
+.infogram-server:before {
+  content: "\ea13";
+}
+.infogram-ship:before {
+  content: "\ea14";
+}
+.infogram-ship1:before {
+  content: "\ea15";
+}
+.infogram-ship3:before {
+  content: "\ea16";
+}
+.infogram-ship4:before {
+  content: "\ea17";
+}
+.infogram-sideslip:before {
+  content: "\ea18";
+}
+.infogram-soccer:before {
+  content: "\ea19";
+}
+.infogram-spray:before {
+  content: "\ea1a";
+}
+.infogram-star:before {
+  content: "\ea1b";
+}
+.infogram-stock-market:before {
+  content: "\ea1c";
+}
+.infogram-sun:before {
+  content: "\ea1d";
+}
+.infogram-sunset:before {
+  content: "\ea1e";
+}
+.infogram-sxcn-01:before {
+  content: "\ea1f";
+}
+.infogram-sxcn-02:before {
+  content: "\ea20";
+}
+.infogram-sxcn-03:before {
+  content: "\ea21";
+}
+.infogram-sxcn-04:before {
+  content: "\ea22";
+}
+.infogram-sxcn-05:before {
+  content: "\ea23";
+}
+.infogram-sxcn-06:before {
+  content: "\ea24";
+}
+.infogram-sxcn-07:before {
+  content: "\ea25";
+}
+.infogram-sxcn-08:before {
+  content: "\ea26";
+}
+.infogram-sxcn-09:before {
+  content: "\ea27";
+}
+.infogram-sxcn-10:before {
+  content: "\ea28";
+}
+.infogram-sxcn-11:before {
+  content: "\ea29";
+}
+.infogram-sxcn-12:before {
+  content: "\ea2a";
+}
+.infogram-sxcn-13:before {
+  content: "\ea2b";
+}
+.infogram-sxcn-14:before {
+  content: "\ea2c";
+}
+.infogram-sxcn-15:before {
+  content: "\ea2d";
+}
+.infogram-sxcn-16:before {
+  content: "\ea2e";
+}
+.infogram-sxcn-17:before {
+  content: "\ea2f";
+}
+.infogram-sxcn-18:before {
+  content: "\ea30";
+}
+.infogram-sxcn-19:before {
+  content: "\ea31";
+}
+.infogram-td-covid-1:before {
+  content: "\ea32";
+}
+.infogram-td-covid-2:before {
+  content: "\ea33";
+}
+.infogram-td-covid-3:before {
+  content: "\ea34";
+}
+.infogram-td-covid-4:before {
+  content: "\ea35";
+}
+.infogram-td-covid-5:before {
+  content: "\ea36";
+}
+.infogram-td-covid-6:before {
+  content: "\ea37";
+}
+.infogram-td-covid-7:before {
+  content: "\ea38";
+}
+.infogram-td-covid-8:before {
+  content: "\ea39";
+}
+.infogram-td-covid-9:before {
+  content: "\ea3a";
+}
+.infogram-td-covid-10:before {
+  content: "\ea3b";
+}
+.infogram-thien-tai:before {
+  content: "\ea3c";
+}
+.infogram-thu-chi-nsnn:before {
+  content: "\ea3d";
+}
+.infogram-tile-01:before {
+  content: "\ea3e";
+}
+.infogram-tile-02:before {
+  content: "\ea3f";
+}
+.infogram-tile-03:before {
+  content: "\ea40";
+}
+.infogram-tkcn-cau-hang:before {
+  content: "\ea41";
+}
+.infogram-tkcn-cl:before {
+  content: "\ea42";
+}
+.infogram-tkcn-nha-sap:before {
+  content: "\ea43";
+}
+.infogram-tkcn-people:before {
+  content: "\ea44";
+}
+.infogram-tkcn-tn-bien:before {
+  content: "\ea45";
+}
+.infogram-tkcn-tn-hoa-chat:before {
+  content: "\ea46";
+}
+.infogram-tkcn-tn-may-bay:before {
+  content: "\ea47";
+}
+.infogram-tkcn-tn-no:before {
+  content: "\ea48";
+}
+.infogram-tkcn-tn-thien-tai:before {
+  content: "\ea49";
+}
+.infogram-tkcn-tn-thuy-noi-dia:before {
+  content: "\ea4a";
+}
+.infogram-tkcn-tran-dau:before {
+  content: "\ea4b";
+}
+.infogram-tkcn-yt:before {
+  content: "\ea4c";
+}
+.infogram-tkqg-1:before {
+  content: "\ea4d";
+}
+.infogram-tkqg-2:before {
+  content: "\ea4e";
+}
+.infogram-tkqg-3:before {
+  content: "\ea4f";
+}
+.infogram-tkqg-4:before {
+  content: "\ea50";
+}
+.infogram-tkqg-5:before {
+  content: "\ea51";
+}
+.infogram-tkqg-6:before {
+  content: "\ea52";
+}
+.infogram-tkqg-7:before {
+  content: "\ea53";
+}
+.infogram-tkqg-8:before {
+  content: "\ea54";
+}
+.infogram-tkqg-9:before {
+  content: "\ea55";
+}
+.infogram-tkqg-10:before {
+  content: "\ea56";
+}
+.infogram-tkqg-11:before {
+  content: "\ea57";
+}
+.infogram-tkqg-12:before {
+  content: "\ea58";
+}
+.infogram-tl-racthai:before {
+  content: "\ea59";
+}
+.infogram-traffic-accidents:before {
+  content: "\ea5a";
+}
+.infogram-traffic-rescue:before {
+  content: "\ea5b";
+}
+.infogram-train-2:before {
+  content: "\ea5c";
+}
+.infogram-train:before {
+  content: "\ea5d";
+}
+.infogram-trangchu-01:before {
+  content: "\ea5e";
+}
+.infogram-trangchu-02:before {
+  content: "\ea5f";
+}
+.infogram-trangchu-03:before {
+  content: "\ea60";
+}
+.infogram-trangchu-04:before {
+  content: "\ea61";
+}
+.infogram-trans:before {
+  content: "\ea62";
+}
+.infogram-tree:before {
+  content: "\ea63";
+}
+.infogram-tree2:before {
+  content: "\ea64";
+}
+.infogram-tree3:before {
+  content: "\ea65";
+}
+.infogram-truck:before {
+  content: "\ea66";
+}
+.infogram-truckle:before {
+  content: "\ea67";
+}
+.infogram-ttktv-01:before {
+  content: "\ea68";
+}
+.infogram-ttktv-02:before {
+  content: "\ea69";
+}
+.infogram-ttktv-03:before {
+  content: "\ea6a";
+}
+.infogram-ttktv-04:before {
+  content: "\ea6b";
+}
+.infogram-ttktv-05:before {
+  content: "\ea6c";
+}
+.infogram-ttktv-06:before {
+  content: "\ea6d";
+}
+.infogram-ttktv-07:before {
+  content: "\ea6e";
+}
+.infogram-ttktv-08:before {
+  content: "\ea6f";
+}
+.infogram-ttktv-09:before {
+  content: "\ea70";
+}
+.infogram-ttktv-10:before {
+  content: "\ea71";
+}
+.infogram-ttktv-11:before {
+  content: "\ea72";
+}
+.infogram-ttktv-12:before {
+  content: "\ea73";
+}
+.infogram-ttktv-13:before {
+  content: "\ea74";
+}
+.infogram-ttktv-14:before {
+  content: "\ea75";
+}
+.infogram-ttktv-15:before {
+  content: "\ea76";
+}
+.infogram-ttktv-16:before {
+  content: "\ea77";
+}
+.infogram-ttktv-dp:before {
+  content: "\ea78";
+}
+.infogram-user-art:before {
+  content: "\ea79";
+}
+.infogram-user-connect:before {
+  content: "\ea7a";
+}
+.infogram-user-home:before {
+  content: "\ea7b";
+}
+.infogram-user-like:before {
+  content: "\ea7c";
+}
+.infogram-user-talk:before {
+  content: "\ea7d";
+}
+.infogram-users-build:before {
+  content: "\ea7e";
+}
+.infogram-users-chart:before {
+  content: "\ea7f";
+}
+.infogram-users-config2:before {
+  content: "\ea80";
+}
+.infogram-users-up:before {
+  content: "\ea81";
+}
+.infogram-virus:before {
+  content: "\ea82";
+}
+.infogram-virus2:before {
+  content: "\ea83";
+}
+.infogram-wea-rain:before {
+  content: "\ea84";
+}
+.infogram-wea-rain2:before {
+  content: "\ea85";
+}
+.infogram-wind:before {
+  content: "\ea86";
+}
+.infogram-xay-dung:before {
+  content: "\ea87";
+}
+.infogram-money-box:before {
+  content: "\ea88";
+}
+.infogram-globe:before {
+  content: "\ea89";
+}
+.infogram-hourglass:before {
+  content: "\ea8a";
+}
+.infogram-phone-sms:before {
+  content: "\ea8b";
+}
+.infogram-vetinh:before {
+  content: "\ea8c";
+}
+.infogram-money:before {
+  content: "\ea8d";
+}
+.infogram-users:before {
+  content: "\ea8e";
+}
+.infogram-calendar:before {
+  content: "\ea8f";
+}
+.infogram-chart-screen:before {
+  content: "\ea90";
+}
+.infogram-file-info:before {
+  content: "\ea91";
+}
+.infogram-report:before {
+  content: "\ea92";
+}
+.infogram-settings-info:before {
+  content: "\ea93";
+}
+.infogram-user-info:before {
+  content: "\ea94";
+}
+.infogram-tv:before {
+  content: "\ea95";
+}
+.infogram-arrow-down:before {
+  content: "\ea96";
+}
+.infogram-arrow-left:before {
+  content: "\ea97";
+}
+.infogram-arrow-right:before {
+  content: "\ea98";
+}
+.infogram-arrow-up:before {
+  content: "\ea99";
+}
+.infogram-chitieu-1:before {
+  content: "\ea9a";
+}
+.infogram-chitieu-2:before {
+  content: "\ea9b";
+}
+.infogram-construction:before {
+  content: "\ea9c";
+}
+.infogram-data-store:before {
+  content: "\ea9d";
+}
+.infogram-mask-face:before {
+  content: "\ea9e";
+}
+.infogram-phone:before {
+  content: "\ea9f";
+}
+.infogram-user:before {
+  content: "\eaa0";
+}
+.infogram-gidac-change-money:before {
+  content: "\eaa1";
+}
+.infogram-gidac-connect-store:before {
+  content: "\eaa2";
+}
+.infogram-gidac-currency:before {
+  content: "\eaa3";
+}
+.infogram-gidac-folder-globe:before {
+  content: "\eaa4";
+}
+.infogram-gidac-globe-info:before {
+  content: "\eaa5";
+}
+.infogram-gidac-globe-money:before {
+  content: "\eaa6";
+}
+.infogram-gidac-globe-user:before {
+  content: "\eaa7";
+}
+.infogram-gidac-globe:before {
+  content: "\eaa8";
+}
+.infogram-gidac-half-globe-file:before {
+  content: "\eaa9";
+}
+.infogram-gidac-home-security:before {
+  content: "\eaaa";
+}
+.infogram-gidac-lapto-globe:before {
+  content: "\eaab";
+}
+.infogram-gidac-management:before {
+  content: "\eaac";
+}
+.infogram-gidac-management1:before {
+  content: "\eaad";
+}
+.infogram-gidac-money:before {
+  content: "\eaae";
+}
+.infogram-gidac-news:before {
+  content: "\eaaf";
+}
+.infogram-gidac-presentation:before {
+  content: "\eab0";
+}
+.infogram-gidac-report:before {
+  content: "\eab1";
+}
+.infogram-gidac-report1:before {
+  content: "\eab2";
+}
+.infogram-gidac-sitemap1:before {
+  content: "\eab3";
+}
+.infogram-gidac-support:before {
+  content: "\eab4";
+}
+.infogram-gidac-user-connect:before {
+  content: "\eab5";
+}
+.infogram-gidac-user-meeting:before {
+  content: "\eab6";
+}
+.infogram-gidac-cn:before {
+  content: "\eab7";
+}
+.infogram-gidac-dulich:before {
+  content: "\eab8";
+}
+.infogram-gidac-gtvt:before {
+  content: "\eab9";
+}
+.infogram-gidac-nn:before {
+  content: "\eaba";
+}
+.infogram-gidac-tmdv:before {
+  content: "\eabb";
+}
+.infogram-gidac-xd:before {
+  content: "\eabc";
+}
+.infogram-tdcd-ttds:before {
+  content: "\eabd";
+}
+.infogram-ttcd-building:before {
+  content: "\eabe";
+}
+.infogram-ttcd-building1:before {
+  content: "\eabf";
+}
+.infogram-ttcd-businessman:before {
+  content: "\eac0";
+}
+.infogram-ttcd-businesswoman:before {
+  content: "\eac1";
+}
+.infogram-ttcd-cccd:before {
+  content: "\eac2";
+}
+.infogram-ttcd-dddt:before {
+  content: "\eac3";
+}
+.infogram-ttcd-dt:before {
+  content: "\eac4";
+}
+.infogram-ttcd-gender:before {
+  content: "\eac5";
+}
+.infogram-ttcd-globe-people:before {
+  content: "\eac6";
+}
+.infogram-ttcd-globe-people1:before {
+  content: "\eac7";
+}
+.infogram-ttcd-house:before {
+  content: "\eac8";
+}
+.infogram-ttcd-library:before {
+  content: "\eac9";
+}
+.infogram-ttcd-map-people:before {
+  content: "\eaca";
+}
+.infogram-ttcd-nation:before {
+  content: "\eacb";
+}
+.infogram-ttcd-people-building:before {
+  content: "\eacc";
+}
+.infogram-ttcd-people-target:before {
+  content: "\eacd";
+}
+.infogram-ttcd-people:before {
+  content: "\eace";
+}
+.infogram-baby:before {
+  content: "\eacf";
+}
+.infogram-calendar-date-2:before {
+  content: "\ead0";
+}
+.infogram-city:before {
+  content: "\ead1";
+}
+.infogram-configuration-tools:before {
+  content: "\ead2";
+}
+.infogram-face-scanner:before {
+  content: "\ead3";
+}
+.infogram-farmland:before {
+  content: "\ead4";
+}
+.infogram-female:before {
+  content: "\ead5";
+}
+.infogram-gender-filled:before {
+  content: "\ead6";
+}
+.infogram-gender:before {
+  content: "\ead7";
+}
+.infogram-i-remove:before {
+  content: "\ead8";
+}
+.infogram-id-card:before {
+  content: "\ead9";
+}
+.infogram-male:before {
+  content: "\eada";
+}
+.infogram-map:before {
+  content: "\eadb";
+}
+.infogram-multiple-11:before {
+  content: "\eadc";
+}
+.infogram-new-construction:before {
+  content: "\eadd";
+}
+.infogram-religious-book:before {
+  content: "\eade";
+}
+.infogram-triangle-sm-down:before {
+  content: "\eadf";
+}
+.infogram-user-group:before {
+  content: "\eae0";
+}
+.infogram-users-group:before {
+  content: "\eae1";
+}
+.infogram-world-day:before {
+  content: "\eae2";
+}
+.infogram-edu-11:before {
+  content: "\eae3";
+}
+.infogram-edu-21:before {
+  content: "\eae4";
+}
+.infogram-edu-31:before {
+  content: "\eae5";
+}
+.infogram-edu-41:before {
+  content: "\eae6";
+}
+.infogram-edu-51:before {
+  content: "\eae7";
+}
+.infogram-edu-61:before {
+  content: "\eae8";
+}
+.infogram-edu-71:before {
+  content: "\eae9";
+}
+.infogram-edu-81:before {
+  content: "\eaea";
+}
+.infogram-sxcn-31:before {
+  content: "\eaeb";
+}
+.infogram-daukhi1:before {
+  content: "\eaec";
+}
+.infogram-dienluc1:before {
+  content: "\eaed";
+}
+.infogram-spcn1:before {
+  content: "\eaee";
+}
+.infogram-airplane1:before {
+  content: "\eaef";
+}
+.infogram-airplane21:before {
+  content: "\eaf0";
+}
+.infogram-an-toan-giao-thong1:before {
+  content: "\eaf1";
+}
+.infogram-arrow-collapse1:before {
+  content: "\eaf2";
+}
+.infogram-atgt-beer1:before {
+  content: "\eaf3";
+}
+.infogram-atgt-bike1:before {
+  content: "\eaf4";
+}
+.infogram-atgt-cam-oto1:before {
+  content: "\eaf5";
+}
+.infogram-atgt-cam1:before {
+  content: "\eaf6";
+}
+.infogram-atgt-can1:before {
+  content: "\eaf7";
+}
+.infogram-atgt-car1:before {
+  content: "\eaf8";
+}
+.infogram-atgt-cau1:before {
+  content: "\eaf9";
+}
+.infogram-atgt-chat-kich-thich1:before {
+  content: "\eafa";
+}
+.infogram-atgt-chuyenlan1:before {
+  content: "\eafb";
+}
+.infogram-atgt-cont1:before {
+  content: "\eafc";
+}
+.infogram-atgt-cuu-thuong1:before {
+  content: "\eafd";
+}
+.infogram-atgt-duong-tron1:before {
+  content: "\eafe";
+}
+.infogram-atgt-luat-gt1:before {
+  content: "\eaff";
+}
+.infogram-atgt-nguoi1:before {
+  content: "\eb00";
+}
+.infogram-atgt-oto1:before {
+  content: "\eb01";
+}
+.infogram-atgt-tai-xe1:before {
+  content: "\eb02";
+}
+.infogram-atgt-tainan1:before {
+  content: "\eb03";
+}
+.infogram-atgt-the1:before {
+  content: "\eb04";
+}
+.infogram-atgt-tocdo1:before {
+  content: "\eb05";
+}
+.infogram-atgt-trafficlight1:before {
+  content: "\eb06";
+}
+.infogram-atgt-tt1:before {
+  content: "\eb07";
+}
+.infogram-atgt-van-chuyen1:before {
+  content: "\eb08";
+}
+.infogram-bank1:before {
+  content: "\eb09";
+}
+.infogram-bao1:before {
+  content: "\eb0a";
+}
+.infogram-beach1:before {
+  content: "\eb0b";
+}
+.infogram-book1:before {
+  content: "\eb0c";
+}
+.infogram-build1:before {
+  content: "\eb0d";
+}
+.infogram-building2:before {
+  content: "\eb0e";
+}
+.infogram-building11:before {
+  content: "\eb0f";
+}
+.infogram-bus1:before {
+  content: "\eb10";
+}
+.infogram-business-contact-861:before {
+  content: "\eb11";
+}
+.infogram-business-contact-881:before {
+  content: "\eb12";
+}
+.infogram-cchc-21:before {
+  content: "\eb13";
+}
+.infogram-cchc-computer1:before {
+  content: "\eb14";
+}
+.infogram-cchc-computer21:before {
+  content: "\eb15";
+}
+.infogram-chart-growth1:before {
+  content: "\eb16";
+}
+.infogram-chart-money1:before {
+  content: "\eb17";
+}
+.infogram-chart-oil1:before {
+  content: "\eb18";
+}
+.infogram-chart-user1:before {
+  content: "\eb19";
+}
+.infogram-chart11:before {
+  content: "\eb1a";
+}
+.infogram-chart21:before {
+  content: "\eb1b";
+}
+.infogram-chart31:before {
+  content: "\eb1c";
+}
+.infogram-chayrung1:before {
+  content: "\eb1d";
+}
+.infogram-chess1:before {
+  content: "\eb1e";
+}
+.infogram-chip1:before {
+  content: "\eb1f";
+}
+.infogram-cho-ben-thanh1:before {
+  content: "\eb20";
+}
+.infogram-chua-mot-cot1:before {
+  content: "\eb21";
+}
+.infogram-church1:before {
+  content: "\eb22";
+}
+.infogram-city1:before {
+  content: "\eb23";
+}
+.infogram-cloud1:before {
+  content: "\eb24";
+}
+.infogram-co-cau-kinh-te1:before {
+  content: "\eb25";
+}
+.infogram-connected1:before {
+  content: "\eb26";
+}
+.infogram-construct1:before {
+  content: "\eb27";
+}
+.infogram-covid-11:before {
+  content: "\eb28";
+}
+.infogram-covid-21:before {
+  content: "\eb29";
+}
+.infogram-covid-31:before {
+  content: "\eb2a";
+}
+.infogram-covid-41:before {
+  content: "\eb2b";
+}
+.infogram-covid-51:before {
+  content: "\eb2c";
+}
+.infogram-covid-61:before {
+  content: "\eb2d";
+}
+.infogram-covid-71:before {
+  content: "\eb2e";
+}
+.infogram-covid-81:before {
+  content: "\eb2f";
+}
+.infogram-covid-91:before {
+  content: "\eb30";
+}
+.infogram-crane1:before {
+  content: "\eb31";
+}
+.infogram-csqt-011:before {
+  content: "\eb32";
+}
+.infogram-csqt-021:before {
+  content: "\eb33";
+}
+.infogram-csqt-031:before {
+  content: "\eb34";
+}
+.infogram-csqt-041:before {
+  content: "\eb35";
+}
+.infogram-csqt-051:before {
+  content: "\eb36";
+}
+.infogram-csqt-061:before {
+  content: "\eb37";
+}
+.infogram-csqt-071:before {
+  content: "\eb38";
+}
+.infogram-csqt-081:before {
+  content: "\eb39";
+}
+.infogram-csqt-091:before {
+  content: "\eb3a";
+}
+.infogram-csqt-101:before {
+  content: "\eb3b";
+}
+.infogram-csqt-111:before {
+  content: "\eb3c";
+}
+.infogram-csqt-121:before {
+  content: "\eb3d";
+}
+.infogram-cuunan1:before {
+  content: "\eb3e";
+}
+.infogram-cuuthuong1:before {
+  content: "\eb3f";
+}
+.infogram-db-money1:before {
+  content: "\eb40";
+}
+.infogram-doctors1:before {
+  content: "\eb41";
+}
+.infogram-du-lich1:before {
+  content: "\eb42";
+}
+.infogram-dvcqg-011:before {
+  content: "\eb43";
+}
+.infogram-dvcqg-021:before {
+  content: "\eb44";
+}
+.infogram-dvcqg-031:before {
+  content: "\eb45";
+}
+.infogram-dvcqg-041:before {
+  content: "\eb46";
+}
+.infogram-dvcqg-051:before {
+  content: "\eb47";
+}
+.infogram-dvcqg-061:before {
+  content: "\eb48";
+}
+.infogram-dvcqg-071:before {
+  content: "\eb49";
+}
+.infogram-dvcqg-081:before {
+  content: "\eb4a";
+}
+.infogram-dvcqg-091:before {
+  content: "\eb4b";
+}
+.infogram-dvcqg-101:before {
+  content: "\eb4c";
+}
+.infogram-dvcqg-111:before {
+  content: "\eb4d";
+}
+.infogram-dvcqg-121:before {
+  content: "\eb4e";
+}
+.infogram-dvcqg-131:before {
+  content: "\eb4f";
+}
+.infogram-dvcqg-141:before {
+  content: "\eb50";
+}
+.infogram-dvcqg-151:before {
+  content: "\eb51";
+}
+.infogram-en1:before {
+  content: "\eb52";
+}
+.infogram-events1:before {
+  content: "\eb53";
+}
+.infogram-factory1:before {
+  content: "\eb54";
+}
+.infogram-file-chart4:before {
+  content: "\eb55";
+}
+.infogram-file-chart11:before {
+  content: "\eb56";
+}
+.infogram-file-chart21:before {
+  content: "\eb57";
+}
+.infogram-file-chart31:before {
+  content: "\eb58";
+}
+.infogram-filter-chart1:before {
+  content: "\eb59";
+}
+.infogram-financial-news1:before {
+  content: "\eb5a";
+}
+.infogram-fire1:before {
+  content: "\eb5b";
+}
+.infogram-flamingo1:before {
+  content: "\eb5c";
+}
+.infogram-forest-fire2:before {
+  content: "\eb5d";
+}
+.infogram-forest-fire11:before {
+  content: "\eb5e";
+}
+.infogram-gdp1:before {
+  content: "\eb5f";
+}
+.infogram-giao-thong-vt1:before {
+  content: "\eb60";
+}
+.infogram-global-info1:before {
+  content: "\eb61";
+}
+.infogram-globe-air1:before {
+  content: "\eb62";
+}
+.infogram-globe-arrow1:before {
+  content: "\eb63";
+}
+.infogram-globe-change1:before {
+  content: "\eb64";
+}
+.infogram-globe-change21:before {
+  content: "\eb65";
+}
+.infogram-globe-chart-money1:before {
+  content: "\eb66";
+}
+.infogram-globe-click1:before {
+  content: "\eb67";
+}
+.infogram-globe-connect1:before {
+  content: "\eb68";
+}
+.infogram-globe-growth1:before {
+  content: "\eb69";
+}
+.infogram-globe-money1:before {
+  content: "\eb6a";
+}
+.infogram-globe-shield1:before {
+  content: "\eb6b";
+}
+.infogram-gold-21:before {
+  content: "\eb6c";
+}
+.infogram-gold1:before {
+  content: "\eb6d";
+}
+.infogram-gold21:before {
+  content: "\eb6e";
+}
+.infogram-gold31:before {
+  content: "\eb6f";
+}
+.infogram-hand-chart1:before {
+  content: "\eb70";
+}
+.infogram-hand-globe1:before {
+  content: "\eb71";
+}
+.infogram-hand-money1:before {
+  content: "\eb72";
+}
+.infogram-hand-touch1:before {
+  content: "\eb73";
+}
+.infogram-health1:before {
+  content: "\eb74";
+}
+.infogram-hnktqt-011:before {
+  content: "\eb75";
+}
+.infogram-hnktqt-021:before {
+  content: "\eb76";
+}
+.infogram-hnktqt-031:before {
+  content: "\eb77";
+}
+.infogram-hnktqt-041:before {
+  content: "\eb78";
+}
+.infogram-hnktqt-051:before {
+  content: "\eb79";
+}
+.infogram-hnktqt-061:before {
+  content: "\eb7a";
+}
+.infogram-home11:before {
+  content: "\eb7b";
+}
+.infogram-house1:before {
+  content: "\eb7c";
+}
+.infogram-kdl-011:before {
+  content: "\eb7d";
+}
+.infogram-kdl-021:before {
+  content: "\eb7e";
+}
+.infogram-kdl-031:before {
+  content: "\eb7f";
+}
+.infogram-kdl-041:before {
+  content: "\eb80";
+}
+.infogram-kdl-051:before {
+  content: "\eb81";
+}
+.infogram-kdl-061:before {
+  content: "\eb82";
+}
+.infogram-kdl-071:before {
+  content: "\eb83";
+}
+.infogram-kdl-081:before {
+  content: "\eb84";
+}
+.infogram-kdl-091:before {
+  content: "\eb85";
+}
+.infogram-kdl-101:before {
+  content: "\eb86";
+}
+.infogram-kdl-111:before {
+  content: "\eb87";
+}
+.infogram-kdl-121:before {
+  content: "\eb88";
+}
+.infogram-ksht-011:before {
+  content: "\eb89";
+}
+.infogram-ksht-021:before {
+  content: "\eb8a";
+}
+.infogram-ksht-031:before {
+  content: "\eb8b";
+}
+.infogram-ksht-041:before {
+  content: "\eb8c";
+}
+.infogram-ksht-051:before {
+  content: "\eb8d";
+}
+.infogram-ksht-061:before {
+  content: "\eb8e";
+}
+.infogram-ksht-071:before {
+  content: "\eb8f";
+}
+.infogram-ktvung-21:before {
+  content: "\eb90";
+}
+.infogram-ktvung-air1:before {
+  content: "\eb91";
+}
+.infogram-ktvung-money1:before {
+  content: "\eb92";
+}
+.infogram-ktxh-011:before {
+  content: "\eb93";
+}
+.infogram-ktxh-021:before {
+  content: "\eb94";
+}
+.infogram-ktxh-031:before {
+  content: "\eb95";
+}
+.infogram-ktxh-041:before {
+  content: "\eb96";
+}
+.infogram-ktxh-051:before {
+  content: "\eb97";
+}
+.infogram-ktxh-061:before {
+  content: "\eb98";
+}
+.infogram-ktxh-071:before {
+  content: "\eb99";
+}
+.infogram-landslip1:before {
+  content: "\eb9a";
+}
+.infogram-light1:before {
+  content: "\eb9b";
+}
+.infogram-llld-15:before {
+  content: "\eb9c";
+}
+.infogram-llld-011:before {
+  content: "\eb9d";
+}
+.infogram-llld-21:before {
+  content: "\eb9e";
+}
+.infogram-llld-021:before {
+  content: "\eb9f";
+}
+.infogram-llld-31:before {
+  content: "\eba0";
+}
+.infogram-llld-031:before {
+  content: "\eba1";
+}
+.infogram-llld-41:before {
+  content: "\eba2";
+}
+.infogram-llld-041:before {
+  content: "\eba3";
+}
+.infogram-llld-51:before {
+  content: "\eba4";
+}
+.infogram-llld-051:before {
+  content: "\eba5";
+}
+.infogram-llld-61:before {
+  content: "\eba6";
+}
+.infogram-llld-061:before {
+  content: "\eba7";
+}
+.infogram-llld-71:before {
+  content: "\eba8";
+}
+.infogram-llld-071:before {
+  content: "\eba9";
+}
+.infogram-llld-81:before {
+  content: "\ebaa";
+}
+.infogram-llld-081:before {
+  content: "\ebab";
+}
+.infogram-llld-91:before {
+  content: "\ebac";
+}
+.infogram-llld-091:before {
+  content: "\ebad";
+}
+.infogram-llld-101:before {
+  content: "\ebae";
+}
+.infogram-llld-111:before {
+  content: "\ebaf";
+}
+.infogram-llld-121:before {
+  content: "\ebb0";
+}
+.infogram-llld-131:before {
+  content: "\ebb1";
+}
+.infogram-llld-141:before {
+  content: "\ebb2";
+}
+.infogram-lut-bao1:before {
+  content: "\ebb3";
+}
+.infogram-map-money1:before {
+  content: "\ebb4";
+}
+.infogram-map-vi1:before {
+  content: "\ebb5";
+}
+.infogram-mobile-chart1:before {
+  content: "\ebb6";
+}
+.infogram-money-block21:before {
+  content: "\ebb7";
+}
+.infogram-money-change1:before {
+  content: "\ebb8";
+}
+.infogram-money-connect1:before {
+  content: "\ebb9";
+}
+.infogram-money3:before {
+  content: "\ebba";
+}
+.infogram-money11:before {
+  content: "\ebbb";
+}
+.infogram-money21:before {
+  content: "\ebbc";
+}
+.infogram-more-arrow1:before {
+  content: "\ebbd";
+}
+.infogram-motobike1:before {
+  content: "\ebbe";
+}
+.infogram-mtkd-011:before {
+  content: "\ebbf";
+}
+.infogram-mtkd-021:before {
+  content: "\ebc0";
+}
+.infogram-mtkd-0131:before {
+  content: "\ebc1";
+}
+.infogram-news1:before {
+  content: "\ebc2";
+}
+.infogram-nghiencuu1:before {
+  content: "\ebc3";
+}
+.infogram-no-car1:before {
+  content: "\ebc4";
+}
+.infogram-nsnn-11:before {
+  content: "\ebc5";
+}
+.infogram-nsnn-21:before {
+  content: "\ebc6";
+}
+.infogram-oil-money1:before {
+  content: "\ebc7";
+}
+.infogram-oil1:before {
+  content: "\ebc8";
+}
+.infogram-oil21:before {
+  content: "\ebc9";
+}
+.infogram-online1:before {
+  content: "\ebca";
+}
+.infogram-pagoda1:before {
+  content: "\ebcb";
+}
+.infogram-pen-chart1:before {
+  content: "\ebcc";
+}
+.infogram-people1:before {
+  content: "\ebcd";
+}
+.infogram-people21:before {
+  content: "\ebce";
+}
+.infogram-phat-trien-doanh-nghiep1:before {
+  content: "\ebcf";
+}
+.infogram-plain1:before {
+  content: "\ebd0";
+}
+.infogram-podium1:before {
+  content: "\ebd1";
+}
+.infogram-police1:before {
+  content: "\ebd2";
+}
+.infogram-power-pole1:before {
+  content: "\ebd3";
+}
+.infogram-ptbv-011:before {
+  content: "\ebd4";
+}
+.infogram-ptbv-021:before {
+  content: "\ebd5";
+}
+.infogram-ptbv-031:before {
+  content: "\ebd6";
+}
+.infogram-ptbv-041:before {
+  content: "\ebd7";
+}
+.infogram-ptbv-051:before {
+  content: "\ebd8";
+}
+.infogram-ptbv-061:before {
+  content: "\ebd9";
+}
+.infogram-ptbv-071:before {
+  content: "\ebda";
+}
+.infogram-ptbv-081:before {
+  content: "\ebdb";
+}
+.infogram-ptbv-091:before {
+  content: "\ebdc";
+}
+.infogram-ptbv-101:before {
+  content: "\ebdd";
+}
+.infogram-ptbv-111:before {
+  content: "\ebde";
+}
+.infogram-ptbv-121:before {
+  content: "\ebdf";
+}
+.infogram-ptbv-131:before {
+  content: "\ebe0";
+}
+.infogram-ptbv-141:before {
+  content: "\ebe1";
+}
+.infogram-ptbv-151:before {
+  content: "\ebe2";
+}
+.infogram-ptbv-161:before {
+  content: "\ebe3";
+}
+.infogram-ptbv-171:before {
+  content: "\ebe4";
+}
+.infogram-quy-mo-kinh-te1:before {
+  content: "\ebe5";
+}
+.infogram-rain1:before {
+  content: "\ebe6";
+}
+.infogram-research-market1:before {
+  content: "\ebe7";
+}
+.infogram-sangche1:before {
+  content: "\ebe8";
+}
+.infogram-science1:before {
+  content: "\ebe9";
+}
+.infogram-science21:before {
+  content: "\ebea";
+}
+.infogram-screen-sitemap1:before {
+  content: "\ebeb";
+}
+.infogram-server1:before {
+  content: "\ebec";
+}
+.infogram-ship2:before {
+  content: "\ebed";
+}
+.infogram-ship11:before {
+  content: "\ebee";
+}
+.infogram-ship31:before {
+  content: "\ebef";
+}
+.infogram-ship41:before {
+  content: "\ebf0";
+}
+.infogram-sideslip1:before {
+  content: "\ebf1";
+}
+.infogram-soccer1:before {
+  content: "\ebf2";
+}
+.infogram-spray1:before {
+  content: "\ebf3";
+}
+.infogram-star1:before {
+  content: "\ebf4";
+}
+.infogram-stock-market1:before {
+  content: "\ebf5";
+}
+.infogram-sun1:before {
+  content: "\ebf6";
+}
+.infogram-sunset1:before {
+  content: "\ebf7";
+}
+.infogram-sxcn-011:before {
+  content: "\ebf8";
+}
+.infogram-sxcn-021:before {
+  content: "\ebf9";
+}
+.infogram-sxcn-031:before {
+  content: "\ebfa";
+}
+.infogram-sxcn-041:before {
+  content: "\ebfb";
+}
+.infogram-sxcn-051:before {
+  content: "\ebfc";
+}
+.infogram-sxcn-061:before {
+  content: "\ebfd";
+}
+.infogram-sxcn-071:before {
+  content: "\ebfe";
+}
+.infogram-sxcn-081:before {
+  content: "\ebff";
+}
+.infogram-sxcn-091:before {
+  content: "\ec00";
+}
+.infogram-sxcn-101:before {
+  content: "\ec01";
+}
+.infogram-sxcn-111:before {
+  content: "\ec02";
+}
+.infogram-sxcn-121:before {
+  content: "\ec03";
+}
+.infogram-sxcn-131:before {
+  content: "\ec04";
+}
+.infogram-sxcn-141:before {
+  content: "\ec05";
+}
+.infogram-sxcn-151:before {
+  content: "\ec06";
+}
+.infogram-sxcn-161:before {
+  content: "\ec07";
+}
+.infogram-sxcn-171:before {
+  content: "\ec08";
+}
+.infogram-sxcn-181:before {
+  content: "\ec09";
+}
+.infogram-sxcn-191:before {
+  content: "\ec0a";
+}
+.infogram-td-covid-11:before {
+  content: "\ec0b";
+}
+.infogram-td-covid-21:before {
+  content: "\ec0c";
+}
+.infogram-td-covid-31:before {
+  content: "\ec0d";
+}
+.infogram-td-covid-41:before {
+  content: "\ec0e";
+}
+.infogram-td-covid-51:before {
+  content: "\ec0f";
+}
+.infogram-td-covid-61:before {
+  content: "\ec10";
+}
+.infogram-td-covid-71:before {
+  content: "\ec11";
+}
+.infogram-td-covid-81:before {
+  content: "\ec12";
+}
+.infogram-td-covid-91:before {
+  content: "\ec13";
+}
+.infogram-td-covid-101:before {
+  content: "\ec14";
+}
+.infogram-thien-tai1:before {
+  content: "\ec15";
+}
+.infogram-thu-chi-nsnn1:before {
+  content: "\ec16";
+}
+.infogram-tile-011:before {
+  content: "\ec17";
+}
+.infogram-tile-021:before {
+  content: "\ec18";
+}
+.infogram-tile-031:before {
+  content: "\ec19";
+}
+.infogram-tkcn-cau-hang1:before {
+  content: "\ec1a";
+}
+.infogram-tkcn-cl1:before {
+  content: "\ec1b";
+}
+.infogram-tkcn-nha-sap1:before {
+  content: "\ec1c";
+}
+.infogram-tkcn-people1:before {
+  content: "\ec1d";
+}
+.infogram-tkcn-tn-bien1:before {
+  content: "\ec1e";
+}
+.infogram-tkcn-tn-hoa-chat1:before {
+  content: "\ec1f";
+}
+.infogram-tkcn-tn-may-bay1:before {
+  content: "\ec20";
+}
+.infogram-tkcn-tn-no1:before {
+  content: "\ec21";
+}
+.infogram-tkcn-tn-thien-tai1:before {
+  content: "\ec22";
+}
+.infogram-tkcn-tn-thuy-noi-dia1:before {
+  content: "\ec23";
+}
+.infogram-tkcn-tran-dau1:before {
+  content: "\ec24";
+}
+.infogram-tkcn-yt1:before {
+  content: "\ec25";
+}
+.infogram-tkqg-13:before {
+  content: "\ec26";
+}
+.infogram-tkqg-21:before {
+  content: "\ec27";
+}
+.infogram-tkqg-31:before {
+  content: "\ec28";
+}
+.infogram-tkqg-41:before {
+  content: "\ec29";
+}
+.infogram-tkqg-51:before {
+  content: "\ec2a";
+}
+.infogram-tkqg-61:before {
+  content: "\ec2b";
+}
+.infogram-tkqg-71:before {
+  content: "\ec2c";
+}
+.infogram-tkqg-81:before {
+  content: "\ec2d";
+}
+.infogram-tkqg-91:before {
+  content: "\ec2e";
+}
+.infogram-tkqg-101:before {
+  content: "\ec2f";
+}
+.infogram-tkqg-111:before {
+  content: "\ec30";
+}
+.infogram-tkqg-121:before {
+  content: "\ec31";
+}
+.infogram-tl-racthai1:before {
+  content: "\ec32";
+}
+.infogram-traffic-accidents1:before {
+  content: "\ec33";
+}
+.infogram-traffic-rescue1:before {
+  content: "\ec34";
+}
+.infogram-train-21:before {
+  content: "\ec35";
+}
+.infogram-train1:before {
+  content: "\ec36";
+}
+.infogram-trangchu-011:before {
+  content: "\ec37";
+}
+.infogram-trangchu-021:before {
+  content: "\ec38";
+}
+.infogram-trangchu-031:before {
+  content: "\ec39";
+}
+.infogram-trangchu-041:before {
+  content: "\ec3a";
+}
+.infogram-trans1:before {
+  content: "\ec3b";
+}
+.infogram-tree1:before {
+  content: "\ec3c";
+}
+.infogram-tree21:before {
+  content: "\ec3d";
+}
+.infogram-tree31:before {
+  content: "\ec3e";
+}
+.infogram-truck1:before {
+  content: "\ec3f";
+}
+.infogram-truckle1:before {
+  content: "\ec40";
+}
+.infogram-ttktv-011:before {
+  content: "\ec41";
+}
+.infogram-ttktv-021:before {
+  content: "\ec42";
+}
+.infogram-ttktv-031:before {
+  content: "\ec43";
+}
+.infogram-ttktv-041:before {
+  content: "\ec44";
+}
+.infogram-ttktv-051:before {
+  content: "\ec45";
+}
+.infogram-ttktv-061:before {
+  content: "\ec46";
+}
+.infogram-ttktv-071:before {
+  content: "\ec47";
+}
+.infogram-ttktv-081:before {
+  content: "\ec48";
+}
+.infogram-ttktv-091:before {
+  content: "\ec49";
+}
+.infogram-ttktv-101:before {
+  content: "\ec4a";
+}
+.infogram-ttktv-111:before {
+  content: "\ec4b";
+}
+.infogram-ttktv-121:before {
+  content: "\ec4c";
+}
+.infogram-ttktv-131:before {
+  content: "\ec4d";
+}
+.infogram-ttktv-141:before {
+  content: "\ec4e";
+}
+.infogram-ttktv-151:before {
+  content: "\ec4f";
+}
+.infogram-ttktv-161:before {
+  content: "\ec50";
+}
+.infogram-ttktv-dp1:before {
+  content: "\ec51";
+}
+.infogram-user-art1:before {
+  content: "\ec52";
+}
+.infogram-user-connect1:before {
+  content: "\ec53";
+}
+.infogram-user-home1:before {
+  content: "\ec54";
+}
+.infogram-user-like1:before {
+  content: "\ec55";
+}
+.infogram-user-talk1:before {
+  content: "\ec56";
+}
+.infogram-users-build1:before {
+  content: "\ec57";
+}
+.infogram-users-chart1:before {
+  content: "\ec58";
+}
+.infogram-users-config21:before {
+  content: "\ec59";
+}
+.infogram-users-up1:before {
+  content: "\ec5a";
+}
+.infogram-virus1:before {
+  content: "\ec5b";
+}
+.infogram-virus21:before {
+  content: "\ec5c";
+}
+.infogram-wea-rain1:before {
+  content: "\ec5d";
+}
+.infogram-wea-rain21:before {
+  content: "\ec5e";
+}
+.infogram-wind1:before {
+  content: "\ec5f";
+}
+.infogram-xay-dung1:before {
+  content: "\ec60";
+}
+.infogram-money-box1:before {
+  content: "\ec61";
+}
+.infogram-globe1:before {
+  content: "\ec62";
+}
+.infogram-hourglass1:before {
+  content: "\ec63";
+}
+.infogram-phone-sms1:before {
+  content: "\ec64";
+}
+.infogram-vetinh1:before {
+  content: "\ec65";
+}
+.infogram-money1:before {
+  content: "\ec66";
+}
+.infogram-users1:before {
+  content: "\ec67";
+}
+.infogram-calendar1:before {
+  content: "\ec68";
+}
+.infogram-chart-screen1:before {
+  content: "\ec69";
+}
+.infogram-file-info1:before {
+  content: "\ec6a";
+}
+.infogram-report1:before {
+  content: "\ec6b";
+}
+.infogram-settings-info1:before {
+  content: "\ec6c";
+}
+.infogram-user-info1:before {
+  content: "\ec6d";
+}
+.infogram-tv1:before {
+  content: "\ec6e";
+}
+.infogram-arrow-down1:before {
+  content: "\ec6f";
+}
+.infogram-arrow-left1:before {
+  content: "\ec70";
+}
+.infogram-arrow-right1:before {
+  content: "\ec71";
+}
+.infogram-arrow-up1:before {
+  content: "\ec72";
+}
+.infogram-chitieu-11:before {
+  content: "\ec73";
+}
+.infogram-chitieu-21:before {
+  content: "\ec74";
+}
+.infogram-construction1:before {
+  content: "\ec75";
+}
+.infogram-data-store1:before {
+  content: "\ec76";
+}
+.infogram-mask-face1:before {
+  content: "\ec77";
+}
+.infogram-phone1:before {
+  content: "\ec78";
+}
+.infogram-user1:before {
+  content: "\ec79";
+}
+.infogram-gidac-dashoardcddh1:before {
+  content: "\ec7a";
+}
+.infogram-gidac-gsht1:before {
+  content: "\ec7b";
+}
+.infogram-gidac-khodlmo1:before {
+  content: "\ec7c";
+}
+.infogram-gidac-khodlnd1:before {
+  content: "\ec7d";
+}
+.infogram-gidac-ptdb1:before {
+  content: "\ec7e";
+}
+.infogram-gidac-qtht1:before {
+  content: "\ec7f";
+}
+.infogram-gidac-sitemap2:before {
+  content: "\ec80";
+}
+.infogram-gidac-ttdl1:before {
+  content: "\ec81";
+}
+.infogram-gidac-tttt1:before {
+  content: "\ec82";
+}
+.infogram-gidac-tuongtactt1:before {
+  content: "\ec83";
+}
+.infogram-edu-12:before {
+  content: "\ec84";
+}
+.infogram-edu-22:before {
+  content: "\ec85";
+}
+.infogram-edu-32:before {
+  content: "\ec86";
+}
+.infogram-edu-42:before {
+  content: "\ec87";
+}
+.infogram-edu-52:before {
+  content: "\ec88";
+}
+.infogram-edu-62:before {
+  content: "\ec89";
+}
+.infogram-edu-72:before {
+  content: "\ec8a";
+}
+.infogram-edu-82:before {
+  content: "\ec8b";
+}
+.infogram-sxcn-32:before {
+  content: "\ec8c";
+}
+.infogram-daukhi2:before {
+  content: "\ec8d";
+}
+.infogram-dienluc2:before {
+  content: "\ec8e";
+}
+.infogram-spcn2:before {
+  content: "\ec8f";
+}
+.infogram-airplane3:before {
+  content: "\ec90";
+}
+.infogram-airplane22:before {
+  content: "\ec91";
+}
+.infogram-an-toan-giao-thong2:before {
+  content: "\ec92";
+}
+.infogram-arrow-collapse2:before {
+  content: "\ec93";
+}
+.infogram-atgt-beer2:before {
+  content: "\ec94";
+}
+.infogram-atgt-bike2:before {
+  content: "\ec95";
+}
+.infogram-atgt-cam-oto2:before {
+  content: "\ec96";
+}
+.infogram-atgt-cam2:before {
+  content: "\ec97";
+}
+.infogram-atgt-can2:before {
+  content: "\ec98";
+}
+.infogram-atgt-car2:before {
+  content: "\ec99";
+}
+.infogram-atgt-cau2:before {
+  content: "\ec9a";
+}
+.infogram-atgt-chat-kich-thich2:before {
+  content: "\ec9b";
+}
+.infogram-atgt-chuyenlan2:before {
+  content: "\ec9c";
+}
+.infogram-atgt-cont2:before {
+  content: "\ec9d";
+}
+.infogram-atgt-cuu-thuong2:before {
+  content: "\ec9e";
+}
+.infogram-atgt-duong-tron2:before {
+  content: "\ec9f";
+}
+.infogram-atgt-luat-gt2:before {
+  content: "\eca0";
+}
+.infogram-atgt-nguoi2:before {
+  content: "\eca1";
+}
+.infogram-atgt-oto2:before {
+  content: "\eca2";
+}
+.infogram-atgt-tai-xe2:before {
+  content: "\eca3";
+}
+.infogram-atgt-tainan2:before {
+  content: "\eca4";
+}
+.infogram-atgt-the2:before {
+  content: "\eca5";
+}
+.infogram-atgt-tocdo2:before {
+  content: "\eca6";
+}
+.infogram-atgt-trafficlight2:before {
+  content: "\eca7";
+}
+.infogram-atgt-tt2:before {
+  content: "\eca8";
+}
+.infogram-atgt-van-chuyen2:before {
+  content: "\eca9";
+}
+.infogram-bank2:before {
+  content: "\ecaa";
+}
+.infogram-bao2:before {
+  content: "\ecab";
+}
+.infogram-beach2:before {
+  content: "\ecac";
+}
+.infogram-book2:before {
+  content: "\ecad";
+}
+.infogram-build2:before {
+  content: "\ecae";
+}
+.infogram-building3:before {
+  content: "\ecaf";
+}
+.infogram-building12:before {
+  content: "\ecb0";
+}
+.infogram-bus2:before {
+  content: "\ecb1";
+}
+.infogram-business-contact-862:before {
+  content: "\ecb2";
+}
+.infogram-business-contact-882:before {
+  content: "\ecb3";
+}
+.infogram-cchc-22:before {
+  content: "\ecb4";
+}
+.infogram-cchc-computer3:before {
+  content: "\ecb5";
+}
+.infogram-cchc-computer22:before {
+  content: "\ecb6";
+}
+.infogram-chart-growth2:before {
+  content: "\ecb7";
+}
+.infogram-chart-money2:before {
+  content: "\ecb8";
+}
+.infogram-chart-oil2:before {
+  content: "\ecb9";
+}
+.infogram-chart-user2:before {
+  content: "\ecba";
+}
+.infogram-chart12:before {
+  content: "\ecbb";
+}
+.infogram-chart22:before {
+  content: "\ecbc";
+}
+.infogram-chart32:before {
+  content: "\ecbd";
+}
+.infogram-chayrung2:before {
+  content: "\ecbe";
+}
+.infogram-chess2:before {
+  content: "\ecbf";
+}
+.infogram-chip2:before {
+  content: "\ecc0";
+}
+.infogram-cho-ben-thanh2:before {
+  content: "\ecc1";
+}
+.infogram-chua-mot-cot2:before {
+  content: "\ecc2";
+}
+.infogram-church2:before {
+  content: "\ecc3";
+}
+.infogram-city2:before {
+  content: "\ecc4";
+}
+.infogram-cloud2:before {
+  content: "\ecc5";
+}
+.infogram-co-cau-kinh-te2:before {
+  content: "\ecc6";
+}
+.infogram-connected2:before {
+  content: "\ecc7";
+}
+.infogram-construct2:before {
+  content: "\ecc8";
+}
+.infogram-covid-12:before {
+  content: "\ecc9";
+}
+.infogram-covid-22:before {
+  content: "\ecca";
+}
+.infogram-covid-32:before {
+  content: "\eccb";
+}
+.infogram-covid-42:before {
+  content: "\eccc";
+}
+.infogram-covid-52:before {
+  content: "\eccd";
+}
+.infogram-covid-62:before {
+  content: "\ecce";
+}
+.infogram-covid-72:before {
+  content: "\eccf";
+}
+.infogram-covid-82:before {
+  content: "\ecd0";
+}
+.infogram-covid-92:before {
+  content: "\ecd1";
+}
+.infogram-crane2:before {
+  content: "\ecd2";
+}
+.infogram-csqt-012:before {
+  content: "\ecd3";
+}
+.infogram-csqt-022:before {
+  content: "\ecd4";
+}
+.infogram-csqt-032:before {
+  content: "\ecd5";
+}
+.infogram-csqt-042:before {
+  content: "\ecd6";
+}
+.infogram-csqt-052:before {
+  content: "\ecd7";
+}
+.infogram-csqt-062:before {
+  content: "\ecd8";
+}
+.infogram-csqt-072:before {
+  content: "\ecd9";
+}
+.infogram-csqt-082:before {
+  content: "\ecda";
+}
+.infogram-csqt-092:before {
+  content: "\ecdb";
+}
+.infogram-csqt-102:before {
+  content: "\ecdc";
+}
+.infogram-csqt-112:before {
+  content: "\ecdd";
+}
+.infogram-csqt-122:before {
+  content: "\ecde";
+}
+.infogram-cuunan2:before {
+  content: "\ecdf";
+}
+.infogram-cuuthuong2:before {
+  content: "\ece0";
+}
+.infogram-db-money2:before {
+  content: "\ece1";
+}
+.infogram-doctors2:before {
+  content: "\ece2";
+}
+.infogram-du-lich2:before {
+  content: "\ece3";
+}
+.infogram-dvcqg-012:before {
+  content: "\ece4";
+}
+.infogram-dvcqg-022:before {
+  content: "\ece5";
+}
+.infogram-dvcqg-032:before {
+  content: "\ece6";
+}
+.infogram-dvcqg-042:before {
+  content: "\ece7";
+}
+.infogram-dvcqg-052:before {
+  content: "\ece8";
+}
+.infogram-dvcqg-062:before {
+  content: "\ece9";
+}
+.infogram-dvcqg-072:before {
+  content: "\ecea";
+}
+.infogram-dvcqg-082:before {
+  content: "\eceb";
+}
+.infogram-dvcqg-092:before {
+  content: "\ecec";
+}
+.infogram-dvcqg-102:before {
+  content: "\eced";
+}
+.infogram-dvcqg-112:before {
+  content: "\ecee";
+}
+.infogram-dvcqg-122:before {
+  content: "\ecef";
+}
+.infogram-dvcqg-132:before {
+  content: "\ecf0";
+}
+.infogram-dvcqg-142:before {
+  content: "\ecf1";
+}
+.infogram-dvcqg-152:before {
+  content: "\ecf2";
+}
+.infogram-en2:before {
+  content: "\ecf3";
+}
+.infogram-events2:before {
+  content: "\ecf4";
+}
+.infogram-factory2:before {
+  content: "\ecf5";
+}
+.infogram-file-chart5:before {
+  content: "\ecf6";
+}
+.infogram-file-chart12:before {
+  content: "\ecf7";
+}
+.infogram-file-chart22:before {
+  content: "\ecf8";
+}
+.infogram-file-chart32:before {
+  content: "\ecf9";
+}
+.infogram-filter-chart2:before {
+  content: "\ecfa";
+}
+.infogram-financial-news2:before {
+  content: "\ecfb";
+}
+.infogram-fire2:before {
+  content: "\ecfc";
+}
+.infogram-flamingo2:before {
+  content: "\ecfd";
+}
+.infogram-forest-fire3:before {
+  content: "\ecfe";
+}
+.infogram-forest-fire12:before {
+  content: "\ecff";
+}
+.infogram-gdp2:before {
+  content: "\ed00";
+}
+.infogram-giao-thong-vt2:before {
+  content: "\ed01";
+}
+.infogram-global-info2:before {
+  content: "\ed02";
+}
+.infogram-globe-air2:before {
+  content: "\ed03";
+}
+.infogram-globe-arrow2:before {
+  content: "\ed04";
+}
+.infogram-globe-change3:before {
+  content: "\ed05";
+}
+.infogram-globe-change22:before {
+  content: "\ed06";
+}
+.infogram-globe-chart-money2:before {
+  content: "\ed07";
+}
+.infogram-globe-click2:before {
+  content: "\ed08";
+}
+.infogram-globe-connect2:before {
+  content: "\ed09";
+}
+.infogram-globe-growth2:before {
+  content: "\ed0a";
+}
+.infogram-globe-money2:before {
+  content: "\ed0b";
+}
+.infogram-globe-shield2:before {
+  content: "\ed0c";
+}
+.infogram-gold-22:before {
+  content: "\ed0d";
+}
+.infogram-gold4:before {
+  content: "\ed0e";
+}
+.infogram-gold22:before {
+  content: "\ed0f";
+}
+.infogram-gold32:before {
+  content: "\ed10";
+}
+.infogram-hand-chart2:before {
+  content: "\ed11";
+}
+.infogram-hand-globe2:before {
+  content: "\ed12";
+}
+.infogram-hand-money2:before {
+  content: "\ed13";
+}
+.infogram-hand-touch2:before {
+  content: "\ed14";
+}
+.infogram-health2:before {
+  content: "\ed15";
+}
+.infogram-hnktqt-012:before {
+  content: "\ed16";
+}
+.infogram-hnktqt-022:before {
+  content: "\ed17";
+}
+.infogram-hnktqt-032:before {
+  content: "\ed18";
+}
+.infogram-hnktqt-042:before {
+  content: "\ed19";
+}
+.infogram-hnktqt-052:before {
+  content: "\ed1a";
+}
+.infogram-hnktqt-062:before {
+  content: "\ed1b";
+}
+.infogram-home12:before {
+  content: "\ed1c";
+}
+.infogram-house2:before {
+  content: "\ed1d";
+}
+.infogram-kdl-012:before {
+  content: "\ed1e";
+}
+.infogram-kdl-022:before {
+  content: "\ed1f";
+}
+.infogram-kdl-032:before {
+  content: "\ed20";
+}
+.infogram-kdl-042:before {
+  content: "\ed21";
+}
+.infogram-kdl-052:before {
+  content: "\ed22";
+}
+.infogram-kdl-062:before {
+  content: "\ed23";
+}
+.infogram-kdl-072:before {
+  content: "\ed24";
+}
+.infogram-kdl-082:before {
+  content: "\ed25";
+}
+.infogram-kdl-092:before {
+  content: "\ed26";
+}
+.infogram-kdl-102:before {
+  content: "\ed27";
+}
+.infogram-kdl-112:before {
+  content: "\ed28";
+}
+.infogram-kdl-122:before {
+  content: "\ed29";
+}
+.infogram-ksht-012:before {
+  content: "\ed2a";
+}
+.infogram-ksht-022:before {
+  content: "\ed2b";
+}
+.infogram-ksht-032:before {
+  content: "\ed2c";
+}
+.infogram-ksht-042:before {
+  content: "\ed2d";
+}
+.infogram-ksht-052:before {
+  content: "\ed2e";
+}
+.infogram-ksht-062:before {
+  content: "\ed2f";
+}
+.infogram-ksht-072:before {
+  content: "\ed30";
+}
+.infogram-ktvung-22:before {
+  content: "\ed31";
+}
+.infogram-ktvung-air2:before {
+  content: "\ed32";
+}
+.infogram-ktvung-money2:before {
+  content: "\ed33";
+}
+.infogram-ktxh-012:before {
+  content: "\ed34";
+}
+.infogram-ktxh-022:before {
+  content: "\ed35";
+}
+.infogram-ktxh-032:before {
+  content: "\ed36";
+}
+.infogram-ktxh-042:before {
+  content: "\ed37";
+}
+.infogram-ktxh-052:before {
+  content: "\ed38";
+}
+.infogram-ktxh-062:before {
+  content: "\ed39";
+}
+.infogram-ktxh-072:before {
+  content: "\ed3a";
+}
+.infogram-landslip2:before {
+  content: "\ed3b";
+}
+.infogram-light2:before {
+  content: "\ed3c";
+}
+.infogram-llld-16:before {
+  content: "\ed3d";
+}
+.infogram-llld-012:before {
+  content: "\ed3e";
+}
+.infogram-llld-22:before {
+  content: "\ed3f";
+}
+.infogram-llld-022:before {
+  content: "\ed40";
+}
+.infogram-llld-32:before {
+  content: "\ed41";
+}
+.infogram-llld-032:before {
+  content: "\ed42";
+}
+.infogram-llld-42:before {
+  content: "\ed43";
+}
+.infogram-llld-042:before {
+  content: "\ed44";
+}
+.infogram-llld-52:before {
+  content: "\ed45";
+}
+.infogram-llld-052:before {
+  content: "\ed46";
+}
+.infogram-llld-62:before {
+  content: "\ed47";
+}
+.infogram-llld-062:before {
+  content: "\ed48";
+}
+.infogram-llld-72:before {
+  content: "\ed49";
+}
+.infogram-llld-072:before {
+  content: "\ed4a";
+}
+.infogram-llld-82:before {
+  content: "\ed4b";
+}
+.infogram-llld-082:before {
+  content: "\ed4c";
+}
+.infogram-llld-92:before {
+  content: "\ed4d";
+}
+.infogram-llld-092:before {
+  content: "\ed4e";
+}
+.infogram-llld-102:before {
+  content: "\ed4f";
+}
+.infogram-llld-112:before {
+  content: "\ed50";
+}
+.infogram-llld-122:before {
+  content: "\ed51";
+}
+.infogram-llld-132:before {
+  content: "\ed52";
+}
+.infogram-llld-142:before {
+  content: "\ed53";
+}
+.infogram-lut-bao2:before {
+  content: "\ed54";
+}
+.infogram-map-money2:before {
+  content: "\ed55";
+}
+.infogram-map-vi2:before {
+  content: "\ed56";
+}
+.infogram-mobile-chart2:before {
+  content: "\ed57";
+}
+.infogram-money-block22:before {
+  content: "\ed58";
+}
+.infogram-money-change2:before {
+  content: "\ed59";
+}
+.infogram-money-connect2:before {
+  content: "\ed5a";
+}
+.infogram-money4:before {
+  content: "\ed5b";
+}
+.infogram-money12:before {
+  content: "\ed5c";
+}
+.infogram-money22:before {
+  content: "\ed5d";
+}
+.infogram-more-arrow2:before {
+  content: "\ed5e";
+}
+.infogram-motobike2:before {
+  content: "\ed5f";
+}
+.infogram-mtkd-012:before {
+  content: "\ed60";
+}
+.infogram-mtkd-022:before {
+  content: "\ed61";
+}
+.infogram-mtkd-0132:before {
+  content: "\ed62";
+}
+.infogram-news2:before {
+  content: "\ed63";
+}
+.infogram-nghiencuu2:before {
+  content: "\ed64";
+}
+.infogram-no-car2:before {
+  content: "\ed65";
+}
+.infogram-nsnn-12:before {
+  content: "\ed66";
+}
+.infogram-nsnn-22:before {
+  content: "\ed67";
+}
+.infogram-oil-money2:before {
+  content: "\ed68";
+}
+.infogram-oil3:before {
+  content: "\ed69";
+}
+.infogram-oil22:before {
+  content: "\ed6a";
+}
+.infogram-online2:before {
+  content: "\ed6b";
+}
+.infogram-pagoda2:before {
+  content: "\ed6c";
+}
+.infogram-pen-chart2:before {
+  content: "\ed6d";
+}
+.infogram-people3:before {
+  content: "\ed6e";
+}
+.infogram-people22:before {
+  content: "\ed6f";
+}
+.infogram-phat-trien-doanh-nghiep2:before {
+  content: "\ed70";
+}
+.infogram-plain2:before {
+  content: "\ed71";
+}
+.infogram-podium2:before {
+  content: "\ed72";
+}
+.infogram-police2:before {
+  content: "\ed73";
+}
+.infogram-power-pole2:before {
+  content: "\ed74";
+}
+.infogram-ptbv-012:before {
+  content: "\ed75";
+}
+.infogram-ptbv-022:before {
+  content: "\ed76";
+}
+.infogram-ptbv-032:before {
+  content: "\ed77";
+}
+.infogram-ptbv-042:before {
+  content: "\ed78";
+}
+.infogram-ptbv-052:before {
+  content: "\ed79";
+}
+.infogram-ptbv-062:before {
+  content: "\ed7a";
+}
+.infogram-ptbv-072:before {
+  content: "\ed7b";
+}
+.infogram-ptbv-082:before {
+  content: "\ed7c";
+}
+.infogram-ptbv-092:before {
+  content: "\ed7d";
+}
+.infogram-ptbv-102:before {
+  content: "\ed7e";
+}
+.infogram-ptbv-112:before {
+  content: "\ed7f";
+}
+.infogram-ptbv-122:before {
+  content: "\ed80";
+}
+.infogram-ptbv-132:before {
+  content: "\ed81";
+}
+.infogram-ptbv-142:before {
+  content: "\ed82";
+}
+.infogram-ptbv-152:before {
+  content: "\ed83";
+}
+.infogram-ptbv-162:before {
+  content: "\ed84";
+}
+.infogram-ptbv-172:before {
+  content: "\ed85";
+}
+.infogram-quy-mo-kinh-te2:before {
+  content: "\ed86";
+}
+.infogram-rain2:before {
+  content: "\ed87";
+}
+.infogram-research-market2:before {
+  content: "\ed88";
+}
+.infogram-sangche2:before {
+  content: "\ed89";
+}
+.infogram-science3:before {
+  content: "\ed8a";
+}
+.infogram-science22:before {
+  content: "\ed8b";
+}
+.infogram-screen-sitemap2:before {
+  content: "\ed8c";
+}
+.infogram-server2:before {
+  content: "\ed8d";
+}
+.infogram-ship5:before {
+  content: "\ed8e";
+}
+.infogram-ship12:before {
+  content: "\ed8f";
+}
+.infogram-ship32:before {
+  content: "\ed90";
+}
+.infogram-ship42:before {
+  content: "\ed91";
+}
+.infogram-sideslip2:before {
+  content: "\ed92";
+}
+.infogram-soccer2:before {
+  content: "\ed93";
+}
+.infogram-spray2:before {
+  content: "\ed94";
+}
+.infogram-star2:before {
+  content: "\ed95";
+}
+.infogram-stock-market2:before {
+  content: "\ed96";
+}
+.infogram-sun2:before {
+  content: "\ed97";
+}
+.infogram-sunset2:before {
+  content: "\ed98";
+}
+.infogram-sxcn-012:before {
+  content: "\ed99";
+}
+.infogram-sxcn-022:before {
+  content: "\ed9a";
+}
+.infogram-sxcn-032:before {
+  content: "\ed9b";
+}
+.infogram-sxcn-042:before {
+  content: "\ed9c";
+}
+.infogram-sxcn-052:before {
+  content: "\ed9d";
+}
+.infogram-sxcn-062:before {
+  content: "\ed9e";
+}
+.infogram-sxcn-072:before {
+  content: "\ed9f";
+}
+.infogram-sxcn-082:before {
+  content: "\eda0";
+}
+.infogram-sxcn-092:before {
+  content: "\eda1";
+}
+.infogram-sxcn-102:before {
+  content: "\eda2";
+}
+.infogram-sxcn-112:before {
+  content: "\eda3";
+}
+.infogram-sxcn-122:before {
+  content: "\eda4";
+}
+.infogram-sxcn-132:before {
+  content: "\eda5";
+}
+.infogram-sxcn-142:before {
+  content: "\eda6";
+}
+.infogram-sxcn-152:before {
+  content: "\eda7";
+}
+.infogram-sxcn-162:before {
+  content: "\eda8";
+}
+.infogram-sxcn-172:before {
+  content: "\eda9";
+}
+.infogram-sxcn-182:before {
+  content: "\edaa";
+}
+.infogram-sxcn-192:before {
+  content: "\edab";
+}
+.infogram-td-covid-12:before {
+  content: "\edac";
+}
+.infogram-td-covid-22:before {
+  content: "\edad";
+}
+.infogram-td-covid-32:before {
+  content: "\edae";
+}
+.infogram-td-covid-42:before {
+  content: "\edaf";
+}
+.infogram-td-covid-52:before {
+  content: "\edb0";
+}
+.infogram-td-covid-62:before {
+  content: "\edb1";
+}
+.infogram-td-covid-72:before {
+  content: "\edb2";
+}
+.infogram-td-covid-82:before {
+  content: "\edb3";
+}
+.infogram-td-covid-92:before {
+  content: "\edb4";
+}
+.infogram-td-covid-102:before {
+  content: "\edb5";
+}
+.infogram-thien-tai2:before {
+  content: "\edb6";
+}
+.infogram-thu-chi-nsnn2:before {
+  content: "\edb7";
+}
+.infogram-tile-012:before {
+  content: "\edb8";
+}
+.infogram-tile-022:before {
+  content: "\edb9";
+}
+.infogram-tile-032:before {
+  content: "\edba";
+}
+.infogram-tkcn-cau-hang2:before {
+  content: "\edbb";
+}
+.infogram-tkcn-cl2:before {
+  content: "\edbc";
+}
+.infogram-tkcn-nha-sap2:before {
+  content: "\edbd";
+}
+.infogram-tkcn-people2:before {
+  content: "\edbe";
+}
+.infogram-tkcn-tn-bien2:before {
+  content: "\edbf";
+}
+.infogram-tkcn-tn-hoa-chat2:before {
+  content: "\edc0";
+}
+.infogram-tkcn-tn-may-bay2:before {
+  content: "\edc1";
+}
+.infogram-tkcn-tn-no2:before {
+  content: "\edc2";
+}
+.infogram-tkcn-tn-thien-tai2:before {
+  content: "\edc3";
+}
+.infogram-tkcn-tn-thuy-noi-dia2:before {
+  content: "\edc4";
+}
+.infogram-tkcn-tran-dau2:before {
+  content: "\edc5";
+}
+.infogram-tkcn-yt2:before {
+  content: "\edc6";
+}
+.infogram-tkqg-14:before {
+  content: "\edc7";
+}
+.infogram-tkqg-22:before {
+  content: "\edc8";
+}
+.infogram-tkqg-32:before {
+  content: "\edc9";
+}
+.infogram-tkqg-42:before {
+  content: "\edca";
+}
+.infogram-tkqg-52:before {
+  content: "\edcb";
+}
+.infogram-tkqg-62:before {
+  content: "\edcc";
+}
+.infogram-tkqg-72:before {
+  content: "\edcd";
+}
+.infogram-tkqg-82:before {
+  content: "\edce";
+}
+.infogram-tkqg-92:before {
+  content: "\edcf";
+}
+.infogram-tkqg-102:before {
+  content: "\edd0";
+}
+.infogram-tkqg-112:before {
+  content: "\edd1";
+}
+.infogram-tkqg-122:before {
+  content: "\edd2";
+}
+.infogram-tl-racthai2:before {
+  content: "\edd3";
+}
+.infogram-traffic-accidents2:before {
+  content: "\edd4";
+}
+.infogram-traffic-rescue2:before {
+  content: "\edd5";
+}
+.infogram-train-22:before {
+  content: "\edd6";
+}
+.infogram-train2:before {
+  content: "\edd7";
+}
+.infogram-trangchu-012:before {
+  content: "\edd8";
+}
+.infogram-trangchu-022:before {
+  content: "\edd9";
+}
+.infogram-trangchu-032:before {
+  content: "\edda";
+}
+.infogram-trangchu-042:before {
+  content: "\eddb";
+}
+.infogram-trans2:before {
+  content: "\eddc";
+}
+.infogram-tree4:before {
+  content: "\eddd";
+}
+.infogram-tree22:before {
+  content: "\edde";
+}
+.infogram-tree32:before {
+  content: "\eddf";
+}
+.infogram-truck2:before {
+  content: "\ede0";
+}
+.infogram-truckle2:before {
+  content: "\ede1";
+}
+.infogram-ttktv-012:before {
+  content: "\ede2";
+}
+.infogram-ttktv-022:before {
+  content: "\ede3";
+}
+.infogram-ttktv-032:before {
+  content: "\ede4";
+}
+.infogram-ttktv-042:before {
+  content: "\ede5";
+}
+.infogram-ttktv-052:before {
+  content: "\ede6";
+}
+.infogram-ttktv-062:before {
+  content: "\ede7";
+}
+.infogram-ttktv-072:before {
+  content: "\ede8";
+}
+.infogram-ttktv-082:before {
+  content: "\ede9";
+}
+.infogram-ttktv-092:before {
+  content: "\edea";
+}
+.infogram-ttktv-102:before {
+  content: "\edeb";
+}
+.infogram-ttktv-112:before {
+  content: "\edec";
+}
+.infogram-ttktv-122:before {
+  content: "\eded";
+}
+.infogram-ttktv-132:before {
+  content: "\edee";
+}
+.infogram-ttktv-142:before {
+  content: "\edef";
+}
+.infogram-ttktv-152:before {
+  content: "\edf0";
+}
+.infogram-ttktv-162:before {
+  content: "\edf1";
+}
+.infogram-ttktv-dp2:before {
+  content: "\edf2";
+}
+.infogram-user-art2:before {
+  content: "\edf3";
+}
+.infogram-user-connect2:before {
+  content: "\edf4";
+}
+.infogram-user-home2:before {
+  content: "\edf5";
+}
+.infogram-user-like2:before {
+  content: "\edf6";
+}
+.infogram-user-talk2:before {
+  content: "\edf7";
+}
+.infogram-users-build2:before {
+  content: "\edf8";
+}
+.infogram-users-chart2:before {
+  content: "\edf9";
+}
+.infogram-users-config22:before {
+  content: "\edfa";
+}
+.infogram-users-up2:before {
+  content: "\edfb";
+}
+.infogram-virus3:before {
+  content: "\edfc";
+}
+.infogram-virus22:before {
+  content: "\edfd";
+}
+.infogram-wea-rain3:before {
+  content: "\edfe";
+}
+.infogram-wea-rain22:before {
+  content: "\edff";
+}
+.infogram-wind2:before {
+  content: "\ee00";
+}
+.infogram-xay-dung2:before {
+  content: "\ee01";
+}
+.infogram-money-box2:before {
+  content: "\ee02";
+}
+.infogram-globe2:before {
+  content: "\ee03";
+}
+.infogram-hourglass2:before {
+  content: "\ee04";
+}
+.infogram-phone-sms2:before {
+  content: "\ee05";
+}
+.infogram-vetinh2:before {
+  content: "\ee06";
+}
+.infogram-money2:before {
+  content: "\ee07";
+}
+.infogram-users2:before {
+  content: "\ee08";
+}
+.infogram-calendar2:before {
+  content: "\ee09";
+}
+.infogram-chart-screen2:before {
+  content: "\ee0a";
+}
+.infogram-file-info2:before {
+  content: "\ee0b";
+}
+.infogram-report2:before {
+  content: "\ee0c";
+}
+.infogram-settings-info2:before {
+  content: "\ee0d";
+}
+.infogram-user-info2:before {
+  content: "\ee0e";
+}
+.infogram-tv2:before {
+  content: "\ee0f";
+}
+.infogram-arrow-down2:before {
+  content: "\ee10";
+}
+.infogram-arrow-left2:before {
+  content: "\ee11";
+}
+.infogram-arrow-right2:before {
+  content: "\ee12";
+}
+.infogram-arrow-up2:before {
+  content: "\ee13";
+}
+.infogram-chitieu-12:before {
+  content: "\ee14";
+}
+.infogram-chitieu-22:before {
+  content: "\ee15";
+}
+.infogram-construction2:before {
+  content: "\ee16";
+}
+.infogram-data-store2:before {
+  content: "\ee17";
+}
+.infogram-mask-face2:before {
+  content: "\ee18";
+}
+.infogram-phone2:before {
+  content: "\ee19";
+}
+.infogram-user2:before {
+  content: "\ee1a";
+}
+.infogram-gidac-change-money1:before {
+  content: "\ee1b";
+}
+.infogram-gidac-connect-store1:before {
+  content: "\ee1c";
+}
+.infogram-gidac-currency1:before {
+  content: "\ee1d";
+}
+.infogram-gidac-folder-globe1:before {
+  content: "\ee1e";
+}
+.infogram-gidac-globe-info1:before {
+  content: "\ee1f";
+}
+.infogram-gidac-globe-money1:before {
+  content: "\ee20";
+}
+.infogram-gidac-globe-user1:before {
+  content: "\ee21";
+}
+.infogram-gidac-globe1:before {
+  content: "\ee22";
+}
+.infogram-gidac-half-globe-file1:before {
+  content: "\ee23";
+}
+.infogram-gidac-home-security1:before {
+  content: "\ee24";
+}
+.infogram-gidac-lapto-globe1:before {
+  content: "\ee25";
+}
+.infogram-gidac-management2:before {
+  content: "\ee26";
+}
+.infogram-gidac-management11:before {
+  content: "\ee27";
+}
+.infogram-gidac-money1:before {
+  content: "\ee28";
+}
+.infogram-gidac-news1:before {
+  content: "\ee29";
+}
+.infogram-gidac-presentation1:before {
+  content: "\ee2a";
+}
+.infogram-gidac-report2:before {
+  content: "\ee2b";
+}
+.infogram-gidac-report11:before {
+  content: "\ee2c";
+}
+.infogram-gidac-sitemap11:before {
+  content: "\ee2d";
+}
+.infogram-gidac-support1:before {
+  content: "\ee2e";
+}
+.infogram-gidac-user-connect1:before {
+  content: "\ee2f";
+}
+.infogram-gidac-user-meeting1:before {
+  content: "\ee30";
+}
+.infogram-gidac-cn1:before {
+  content: "\ee31";
+}
+.infogram-gidac-dulich1:before {
+  content: "\ee32";
+}
+.infogram-gidac-gtvt1:before {
+  content: "\ee33";
+}
+.infogram-gidac-nn1:before {
+  content: "\ee34";
+}
+.infogram-gidac-tmdv1:before {
+  content: "\ee35";
+}
+.infogram-gidac-xd1:before {
+  content: "\ee36";
+}

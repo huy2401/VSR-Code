@@ -1,0 +1,473 @@
+/*
+    Custom Header
+*/
+
+.header{
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+	height: 40px;
+	z-index: 100;
+	background: $main;
+
+	.logo{
+		position: relative;
+		display: block;
+		padding: 5px 0px;
+		padding-left: 65px;
+
+		font-size: 20px;
+		color: #FFEAA0;
+		font-family: Montserrat;
+		font-weight:bold;
+		text-decoration: none;
+		text-transform:uppercase;
+		color: #fff;
+
+		.img{
+			position: absolute;
+			top: 3px;
+			left: 0px;
+			width: 55px;
+			text-align: center;
+			&:before{
+				content: "";
+				position: absolute;
+				width: 1px;
+				height: 25px;
+				top: 0px;
+				right: 0px;
+				bottom: 0px;
+				margin: auto;
+				background: #fff;
+			}
+			img{
+				height: 30px;
+				width: 55px;
+				object-fit:contain;
+			}
+		}
+		@media(max-width: 1600px){
+			font-size: 16px;
+			padding-top: 8px;
+			padding-bottom: 8px;
+
+
+		}
+	}
+	.menus-right{
+		position: absolute;
+		top: 0px;
+		right: 0px;
+		>.item{
+			display: inline-block;
+			padding: 6px 10px;
+			cursor: pointer;
+			&:hover{
+				background: rgba(#000,0.2);
+			}
+		}
+
+	}
+	.noti-act{
+		position: relative;
+		color: #fff;
+		font-size: 16px;
+
+		.number{
+			width: 14px;
+			height: 14px;
+			border-radius: 50%;
+			line-height: 14px;
+			text-align: center;
+			font-size: 8px;
+			font-weight:bold;
+			background: $main;
+			color: #fff;
+			position: absolute;
+			top: -5px;
+			right: -5px;
+		}
+		.down{
+			color: #fff;
+		}
+	}
+	.avatar{
+		width: 28px;
+		height: 28px;
+		vertical-align: middle;
+		margin-right: 5px;
+	}
+	.user-act{
+		color: #fff;
+	}
+	.user{
+		&.open,&.open:focus{
+			background:rgba(#000,0.1);
+
+		}
+	}
+}
+.dot{
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	background: $main;
+	display: inline-block;
+	margin-right: 5px;
+	vertical-align: middle;
+}
+.dropdown-notify {
+	width: 480px;
+	background: #E5E5E5;
+	border-radius: 0px;
+	padding: 10px;
+	.head{
+		padding: 0px;
+		border-bottom: 0px;
+		margin-bottom: 20px;
+	}
+	
+	.item{
+		margin-bottom:10px;
+		font-size: 16px;
+		
+		line-height: 24px;
+
+		&.title{
+			font-size: 18px;
+			font-weight: bold;
+			padding-left: 20px;
+
+		}
+		&:not(.title){
+			background: #fff;
+			color: $text1;
+			padding: 7px 10px;
+		}
+	}
+	.list-noti{
+		max-height: 350px;
+		overflow: auto;
+	}
+}
+.sidebar{
+	position: fixed;
+	top: 40px;
+	left: 0px;
+	width: 55px;
+	bottom: 0px;
+	background: #fff;
+	z-index: 1001;
+	box-shadow: 1px 0px 5px rgba(#000,0.1);
+	.menus{
+		list-style: none;
+		padding: 0px;
+		margin: 0px;
+		text-align: center;
+		>li{
+			a{
+				display: block;
+				color: $main;
+				padding: 10px;
+			}
+			img{
+				width: 24px;
+				height: 24px;
+				object-fit: contain;
+			}
+			.icon{
+				display: inline-block;
+				font-size: 20px;
+				line-height: 24px;
+				
+			}
+			&.active,&:hover{
+				
+				>a{
+					color: $main;
+					background: #F0D7CD !important;
+					.icon{
+						background-size:contain;
+						background-position:center;
+						background-repeat: no-repeat;
+					}
+				}
+			}
+		}
+		.icon-cus{
+			width: 20px;
+			height: 20px;
+			background-size: contain;
+			background-position: center;
+			background-repeat: no-repeat;
+			display: block;
+		}
+	}
+	&.-ttg{
+		background-color: #CE7A58;
+	    background-image: -webkit-linear-gradient(#f2912f, #cd7a2f);
+	    background-image: -o-linear-gradient(#f2912f, #cd7a2f);
+	    background-image: linear-gradient(#f2912f, #cd7a2f);
+	    .menus{
+	    	>li{
+	    		position: relative;
+	    		&:before{
+	    			width: 30px;
+	    			content: "";
+	    			height: 1px;
+	    			background: #fff;
+	    			left: 0px;
+	    			right: 0px;
+	    			margin: auto;
+	    			position: absolute;
+	    			bottom: 0px;
+	    		}
+	    		&:last-child{
+	    			&:before{
+	    				display: none;
+	    			}
+	    		}
+	    		>a{
+	    			padding-top: 15px;
+	    			padding-bottom: 15px;
+
+	    			color: #fff;
+	    			opacity: 0.6;
+	    		}
+	    		.icon{
+	    			font-size: 32px;
+	    		}
+	    		&.active,&:hover{
+	    			>a{
+	    				opacity: 1;
+	    				background: none !important;
+	    			}
+	    		}
+	    	}
+	    }
+
+	}
+
+}
+
+.sidebar-extend{
+	width: 250px;
+	position: fixed;
+	left: 55px;
+	top: 40px;
+	background: #fff;
+	bottom: 0px;
+	transition: all 0.3s ease;
+	border-right:1px solid $border1;
+	.title{
+		font-size: 16px;
+		padding: 15px 10px;
+		border-bottom: 1px solid $border1;
+		display: block;
+		font-weight: bold;
+	}
+	.dropdown, .dropup{
+		position: static;
+	}
+	.menus{
+		list-style: none;
+		padding: 15px 10px;
+		margin: 0px;
+		>li{
+			margin-bottom: 10px;
+
+			>a{
+				position: relative;
+				display: table;
+				font-size: 14px;
+				color: $text;
+				padding: 10px;
+				font-weight: bold;
+				border: 1px solid $border1;
+				min-height: 50px;
+				width: 100%;
+				border-radius: 4px;
+				text-decoration: none;
+				cursor: pointer;
+				&:hover{
+					background: $bg;
+
+				}
+				.icon,.ttext,.text{
+					display: table-cell;
+					vertical-align: middle;
+
+				}
+				>i{
+					width: 30px;
+					font-size: 18px;		
+					background-size: contain;
+					background-position: center;
+					background-repeat: no-repeat;
+					color: $main;
+					display: table-cell;
+					vertical-align: top;
+					img{
+						width: 100%;
+					}
+
+				}
+			}
+			
+			
+			.ttext{
+				padding-left: 10px;
+			}
+			&.active{
+				>a{
+					color: #000;
+					background: rgba(#F0D7CD,0.5);
+				}
+			}
+			&.open{
+				>a{
+					color: $main;
+				}
+			}
+		}
+		&.list-menus-ht{
+		    list-style: none;
+		    padding: 0px;
+		    margin: 0px;
+		    >li{
+		        >a{
+		           
+		            padding: 10px 10px;
+		            padding-right: 20px;
+		            text-decoration: none;
+		            border:0px;
+		            min-height: 0px;
+		            .icon{
+		               	width: 50px;
+		               	padding-left: 0px;
+		               	img{
+		               		width: 100%;
+		               	}
+		            }
+		            .ttext,.text{
+		            	vertical-align: middle;
+		            	padding-left: 10px;
+		            }
+		            &:before{
+		                font-family: FontAwesome;
+		                content: "\f107";
+		                position: absolute;
+		                top: 10px;
+		                right: 10px;
+		                color: #666;
+		            }
+
+		        }
+		        
+		    }
+		    li{
+		        &.open{
+		            >ul{
+		                display: block;
+		            }
+		        }
+		    }
+		    a{
+		        display: table;
+		        position: relative;
+		        color: $text;
+		        width: 100%;
+		        padding: 7px 10px;
+		        font-weight: bold;
+		        text-decoration: none;
+		        &:hover{
+	            	color: $main;
+	            }
+		    }
+		    ul{
+		        list-style: none;
+		        margin: 0px;
+		        padding: 0px;
+		        display: none;
+		        ul{
+		            padding-left: 10px;
+		            a{
+		                font-weight:normal;
+		            }
+		        }
+		        a{
+		            padding-left: 50px;
+		            &:before{
+		                content: "";
+		                position: absolute;
+		                top: 15px;
+		                left: 30px;
+		                width: 7px;
+		                height: 7px;
+		                border-radius: 50%;
+		                background: #D8D8D8;
+		            }
+
+		        }
+		        >li{
+		            &.active{
+		                >a{
+		                    color: $main;
+		                    background: rgba(#F0D7CD,0.5);
+		                    &:before{
+		                        background: #CE7A58;
+		                    }
+		                }
+		            }
+		        }
+		    }
+		}
+	}
+	.nav-extend{
+		width: 15px;
+		height: 30px;
+		text-align: center;
+		border-top-left-radius: 30px;
+		border-bottom-left-radius: 30px;
+		background: $main;
+		color: #fff;
+		position: absolute;
+		top: 5px;
+		right: 0px;
+
+		line-height: 28px;
+		font-family: FontAwesome;
+		cursor:pointer;
+		border:1px solid $main;
+		&:before{
+			content: "\f104";
+		}
+		&.active{
+			background: #fff;
+			border:1px solid $bg;
+			color: $text;
+			border-radius:0px;
+			border-top-right-radius: 30px;
+			border-bottom-right-radius: 30px;
+			right: -15px;
+			&:before{
+				content: "\f105";		
+			}
+		}
+	}
+}
+
+
+
+.expand-sidebar{
+	.sidebar-extend{
+		left: -195px;
+		transition: all 0.3s ease;
+	}
+
+}
+
+
+

@@ -1,0 +1,160 @@
+.txt-idp-org{/*donvi_doclap*/
+    color:#197DCA !important;
+    font-weight:bold;
+}
+.ico-group-org{/*donvi_nhom_lamvc*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/UserGroup.gif) !important;
+}
+.ico-groupchild-org{/*donvi_con_nhom_lamvc*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/node_onlyvirtualchild.gif) !important;
+}
+
+.ico-general-org{/*donvi_chung*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/node.gif) !important;
+}
+
+.ico-nochild-org{/*donvi_cam*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/node_nochild.gif) !important;
+}
+
+.ico-admin-usr{/*user_admin*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/user_admin.gif) !important;
+}
+
+.ico-general-usr{/*user_normal*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/user.gif) !important;
+}
+
+.ico-obj{/*icon-magazine*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/folder.png) !important;
+}
+.ico-report-group{/*icon-report-group*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/object.gif) !important;
+}
+.ico-report{/*icon-report*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/node_bc.gif) !important;
+}
+.ico-attribute{/*icon-attribute*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/attr.png) !important;
+}
+.ico-attribute-group{/*icon-attribute*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/attr_group.png) !important;
+}
+.ico-indicator{/*icon-indicator*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/node_chitieu.gif) !important;
+}
+.ico-time{/*icon-time*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/thoigian.gif) !important;
+}
+.txt-admin-usr{/*user_admin_text*/
+    color:red !important;
+}
+
+.txt-level3-obj {/*fancytree-object-level3*/
+    font-size: 12px !important;
+    color: #0066ff !important;
+    font-weight: bold;
+    margin-left: 0 !important;
+}
+.txt-task {/*fancytree-object-task*/
+    color: #669900 !important;
+    font-size: 12px !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+.txt-role {/*fancytree-title-roles*/
+    color: #ff5722 !important;
+    font-size: 14px !important;
+    font-weight: bold;
+}
+.txt-taskgroup {/*fancytree-title-type-task*/
+    color: #7e57c2 !important;
+    font-size: 14px !important;
+    font-weight: bold;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    font-style:italic;
+}
+.ico-cal-folder {/*folder_cal*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/folder_cal.png) !important;
+}
+
+.ico-cal {/*cal*/
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url(../images/cal.png) !important;
+}
+
+.txt-disabled{
+	color: grey !important;
+}
+
+.treebox_search{
+    padding: 2px 10px;
+    border-radius: 2px;
+    border: 1px solid #ddd;
+    font-family: arial;
+    margin-bottom: 10px;
+}
+ul.fancytree-container{
+    font-family: arial;
+    border:0px;
+    white-space: normal;
+}
+span.fancytree-node{
+    display: table;
+    padding: 5px 0px;
+}
+span.fancytree-node span{
+    display: table-cell;
+    background-repeat: no-repeat;
+}
+span.fancytree-node .fancytree-title{
+    padding-left: 10px;
+}
+ul.fancytree-container li{
+    border-top: 1px solid #eee;
+}

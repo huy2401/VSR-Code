@@ -44,3 +44,6 @@ UBHT_API_*.txt
 
 VSR/VSR2/
 VSR/VSR2.slnx
+
+# Ban luu trang IOC co uuid phien dang nhap
+baocao.hatinh.gov.vn/ioc/main/manager.jsp
